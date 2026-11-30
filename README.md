@@ -12,33 +12,38 @@ I designed and built this site myself, rather than using a template or a website
 
 | Page | What it is |
 |---|---|
-| [Home](https://slatesdesign.com) | My story, told in seven chapters that open like accordions, each with a real project as an example: interactive 3D cities, long-form digital stories, data interactives, motion graphics and illustration. |
-| [Portfolio](https://slatesdesign.com/portfolio.html) | The work: a bento grid of digital projects, a print slideshow and editorial illustration, with a full-screen viewer. |
-| [Studio](https://slatesdesign.com/studio.html) | Portrait commissions: a gallery of paintings and drawings, pricing, process and testimonials. |
-| [CV](https://slatesdesign.com/cv.html) | Three decades of roles, from the *Financial Times* in London and Hong Kong to NZME in Auckland. |
-| [Contact](https://slatesdesign.com/contact.html) | How to get in touch. |
+| [Home](https://slatesdesign.com) | A bold typographic opening, About me, then "How I work": five principles, each with a project and what it achieved. |
+| [Portfolio](https://slatesdesign.com/portfolio.html) | Work grouped as Election 2026, Data and interactive, Motion and 3D, Editorial and print, and Illustration. |
+| [CV](https://slatesdesign.com/cv.html) | Experience, moments that shaped me, skills, and a downloadable PDF. |
+| [Contact](https://slatesdesign.com/contact.html) | Email, LinkedIn, Instagram and the CV. |
+| [Studio](https://slatesdesign.com/studio.html) | Portrait commissions: gallery, kind words, pricing and process. |
 
 ## How it's built
 
-- **Plain HTML, CSS and JavaScript.** No framework and no build pipeline, so it's fast and easy to maintain.
-- **3D cities with [three.js](https://threejs.org):** Auckland and Wellington are modelled in Blender and exported as glTF (the Wellington model is compressed with meshopt). They load only when they scroll into view, orbit slowly until you drag, and render only while on screen.
-- **Small Python build scripts:** `_build_portfolio.py` and `_build_studio.py` generate the Portfolio and Studio pages from simple data files (`assets/portfolio/*.json`), so adding a piece of work means editing a list rather than hand-writing HTML.
-- **Responsive and accessible:** layouts adapt from wide screens to phones; animations respect *reduce motion*; images and interactive controls carry text alternatives for screen readers.
-- **Hosting:** GitHub Pages, with a custom domain.
-- **Analytics:** Cloudflare Web Analytics, which is cookie-free and privacy-friendly.
+- **Plain HTML, CSS and JavaScript.** No framework.
+- **Design (December 2026 redesign):** light slate palette, Rokkitt headlines (self-hosted) with Helvetica body text, all set as variables at the top of `assets/site.css`.
+- **3D cities with [three.js](https://threejs.org):** Auckland and Wellington, modelled in Blender and compressed with meshopt. They load only when they come near the screen.
+- **A small Python build script:** `_build_site.py` generates Portfolio, CV, Contact and Studio. The homepage (`index.html`) is hand-edited.
+- **Accessible and fast:** skip link, landmarks, image descriptions, keyboard focus, reduced-motion support; images in WebP; models load on demand.
+- **Hosting:** GitHub Pages with a custom domain. **Analytics:** Cloudflare Web Analytics (cookie-free).
 
 ## Project structure
 
 ```
-index.html, cv.html, contact.html     Hand-written pages
-portfolio.html, studio.html           Generated: edit the build scripts instead
-_build_portfolio.py, _build_studio.py Build scripts (run: python3 _build_portfolio.py)
-model.html                            Full-window 3D city used by the Portfolio viewer
+index.html                       Homepage (hand-edited)
+portfolio.html, cv.html,
+contact.html, studio.html        Generated: edit _build_site.py or site-src/ instead
+_build_site.py                   Builds the generated pages (run: python3 _build_site.py)
+_build_portfolio.py, _build_studio.py   Legacy scripts, now only used to produce the Studio
+                                 gallery content (site-src/studio-generated.html)
+site-src/                        Content sources: CV text, Studio output, CV print layout
+model.html                       Full-window 3D city viewer
 assets/
-  style.css, script.js                Shared styles and behaviour for every page
-  three.js                            The 3D city scenes
-  portfolio/                          Portfolio and Studio styles, scripts, data and images
-  images/, work/                      Media, embeds and standalone project pages
+  site.css                       Site styles (design variables at the top)
+  fonts/                         Rokkitt (self-hosted, OFL licence)
+  three.js                       The 3D city scenes
+  portfolio/                     Studio gallery data, thumbnails, viewer script and styles
+  images/, work/                 Media, embeds and standalone project pages
 ```
 
 ## Running it locally

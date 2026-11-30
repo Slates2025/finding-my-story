@@ -1,6 +1,6 @@
 import html, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-c = open('contact.html').read()
+c = open('site-src/legacy-contact.html').read()   # frozen copy of the old Contact page (only its header is used)
 hs = c.index('<header class="hero">'); he = c.index('</header>') + len('</header>')
 header = c[hs:he].replace('Contact', 'Portfolio', 1) if False else c[hs:he]
 header = header.replace('id="contactLine"', 'id="pfLine"')
@@ -252,6 +252,6 @@ def eager(html_text, names):
 for ch, svg in ICONS.items():
     page = page.replace('<span class="pf-icon" aria-hidden="true">%s</span>' % ch, '<span class="pf-icon" aria-hidden="true">%s</span>' % svg)
 page = eager(page, ['elect-results', 'policy-grid', 'mmp', 'policy-match'])
-open('portfolio.html', 'w').write(page)
+open('site-src/legacy-portfolio.html', 'w').write(page)   # old Portfolio (no longer published)
 print('ok', len(page))
 exec(open('_build_studio.py').read())

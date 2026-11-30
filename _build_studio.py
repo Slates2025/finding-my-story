@@ -168,5 +168,5 @@ st_page = '''<!DOCTYPE html>
 </html>
 ''' % {'V': V, 'header': st_header, 'sections': st_sections, 'mailto': MAILTO, 'arrow': ARROW}
 st_page = eager(st_page, ['studio-22', 'studio-23', 'studio-24', 'studio-25', 'studio-26', 'studio-27', 'studio-28'])
-open('studio.html', 'w').write(st_page)
+open('site-src/studio-generated.html', 'w').write(st_page)   # read by _build_site.py
 print('ok studio', len(st_page))

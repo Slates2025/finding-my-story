@@ -1,571 +1,229 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="en-NZ">
+<!-- Homepage: hand-edited. The other pages are built by _build_site.py. Styles: assets/site.css -->
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>
-   Paul Slater | Visual storyteller
-  </title>
-<!-- Link preview (LinkedIn, Facebook, messages, email). Image: assets/images/share-site.jpg, 1200 x 630. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Slater | Visual storyteller</title>
+<meta name="description" content="Designer, illustrator and visual storyteller, turning complicated stories into something people can see, explore and understand: interactive graphics, data visualisation, 3D and editorial design.">
 <link rel="canonical" href="https://slatesdesign.com/">
-<meta name="description" content="Designer, illustrator and visual storyteller, turning complex ideas into engaging digital experiences: interactive graphics, data, motion, 3D and editorial design.">
+<!-- Link preview (LinkedIn, Facebook, messages, email). Image: assets/images/share-site.jpg, 1200 x 630 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paul Slater">
 <meta property="og:url" content="https://slatesdesign.com/">
 <meta property="og:title" content="Paul Slater | Visual storyteller">
-<meta property="og:description" content="Designer, illustrator and visual storyteller, turning complex ideas into engaging digital experiences: interactive graphics, data, motion, 3D and editorial design.">
+<meta property="og:description" content="Designer, illustrator and visual storyteller, turning complicated stories into something people can see, explore and understand: interactive graphics, data visualisation, 3D and editorial design.">
 <meta property="og:image" content="https://slatesdesign.com/assets/images/share-site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paul Slater, visual storyteller">
 <meta name="twitter:card" content="summary_large_image">
-<link href="assets/style.css?v=20261109m" rel="stylesheet"/>
-<!-- Draft chapters (class="draft-chapter") are hidden on the live site until
-     they're ready. They show when viewing locally, or live with ?draft on the
-     end of the address (e.g. slatesdesign.com/?draft). -->
-<script>
-  (function () {
-    var live = /(^|\.)slatesdesign\.com$/.test(location.hostname);
-    if (!live || /[?&]draft\b/.test(location.search)) {
-      document.documentElement.classList.add("show-drafts");
-    }
-  })();
-</script>
-<link rel="icon" href="favicon.ico" sizes="any"/>
-<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg"/>
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"/>
-<script type="importmap">
-   {
-      "imports": {
-        "three": "https://unpkg.com/three@0.179.1/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.179.1/examples/jsm/"
-      }
-    }
-  </script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/rokkitt-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="page">
-<nav class="top-nav">
-<a class="active" href="index.html">
-     Home
-    </a>
-<a href="portfolio.html">
-     Portfolio
-    </a>
-<a href="cv.html">
-     CV
-    </a>
-<a href="contact.html">
-     Contact
-    </a>
-<a href="studio.html" class="nav-studio">
-     Studio
-    </a>
-</nav>
-<header class="hero">
-<div class="hero-branding">
-<!-- Cog network: turns while the ticker types, then stops (see style.css "Masthead cogs") -->
-<svg class="hero-cogs" aria-hidden="true" focusable="false" viewBox="0 0 1100 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-<defs><g id="cog-36-6"><circle r="114" fill="none"/><path fill-rule="evenodd" d="M100.3,-5.2 L113.9,-3.3 L113.9,3.3 L100.3,5.2 L99.7,12.2 L112.8,16.4 L111.6,23.1 L97.9,22.6 L96.1,29.3 L108.2,35.8 L105.9,42.1 L92.5,39.2 L89.5,45.6 L100.3,54.0 L96.9,59.9 L84.2,54.7 L80.2,60.4 L89.4,70.6 L85.1,75.8 L73.5,68.5 L68.5,73.5 L75.8,85.1 L70.6,89.4 L60.4,80.2 L54.7,84.2 L59.9,96.9 L54.0,100.3 L45.6,89.5 L39.2,92.5 L42.1,105.9 L35.8,108.2 L29.3,96.1 L22.6,97.9 L23.1,111.6 L16.4,112.8 L12.2,99.7 L5.2,100.3 L3.3,113.9 L-3.3,113.9 L-5.2,100.3 L-12.2,99.7 L-16.4,112.8 L-23.1,111.6 L-22.6,97.9 L-29.3,96.1 L-35.8,108.2 L-42.1,105.9 L-39.2,92.5 L-45.6,89.5 L-54.0,100.3 L-59.9,96.9 L-54.7,84.2 L-60.4,80.2 L-70.6,89.4 L-75.8,85.1 L-68.5,73.5 L-73.5,68.5 L-85.1,75.8 L-89.4,70.6 L-80.2,60.4 L-84.2,54.7 L-96.9,59.9 L-100.3,54.0 L-89.5,45.6 L-92.5,39.2 L-105.9,42.1 L-108.2,35.8 L-96.1,29.3 L-97.9,22.6 L-111.6,23.1 L-112.8,16.4 L-99.7,12.2 L-100.3,5.2 L-113.9,3.3 L-113.9,-3.3 L-100.3,-5.2 L-99.7,-12.2 L-112.8,-16.4 L-111.6,-23.1 L-97.9,-22.6 L-96.1,-29.3 L-108.2,-35.8 L-105.9,-42.1 L-92.5,-39.2 L-89.5,-45.6 L-100.3,-54.0 L-96.9,-59.9 L-84.2,-54.7 L-80.2,-60.4 L-89.4,-70.6 L-85.1,-75.8 L-73.5,-68.5 L-68.5,-73.5 L-75.8,-85.1 L-70.6,-89.4 L-60.4,-80.2 L-54.7,-84.2 L-59.9,-96.9 L-54.0,-100.3 L-45.6,-89.5 L-39.2,-92.5 L-42.1,-105.9 L-35.8,-108.2 L-29.3,-96.1 L-22.6,-97.9 L-23.1,-111.6 L-16.4,-112.8 L-12.2,-99.7 L-5.2,-100.3 L-3.3,-113.9 L3.3,-113.9 L5.2,-100.3 L12.2,-99.7 L16.4,-112.8 L23.1,-111.6 L22.6,-97.9 L29.3,-96.1 L35.8,-108.2 L42.1,-105.9 L39.2,-92.5 L45.6,-89.5 L54.0,-100.3 L59.9,-96.9 L54.7,-84.2 L60.4,-80.2 L70.6,-89.4 L75.8,-85.1 L68.5,-73.5 L73.5,-68.5 L85.1,-75.8 L89.4,-70.6 L80.2,-60.4 L84.2,-54.7 L96.9,-59.9 L100.3,-54.0 L89.5,-45.6 L92.5,-39.2 L105.9,-42.1 L108.2,-35.8 L96.1,-29.3 L97.9,-22.6 L111.6,-23.1 L112.8,-16.4 L99.7,-12.2Z M17.2,0 A17.2,17.2 0 1 0 -17.2,0 A17.2,17.2 0 1 0 17.2,0Z M30.1,11.8 L84.5,11.8 A85.3,85.3 0 0 1 52.5,67.2 L25.3,20.1 A32.4,32.4 0 0 0 30.1,11.8Z M4.7,32.0 L31.9,79.1 A85.3,85.3 0 0 1 -31.9,79.1 L-4.7,32.0 A32.4,32.4 0 0 0 4.7,32.0Z M-25.3,20.1 L-52.5,67.2 A85.3,85.3 0 0 1 -84.5,11.8 L-30.1,11.8 A32.4,32.4 0 0 0 -25.3,20.1Z M-30.1,-11.8 L-84.5,-11.8 A85.3,85.3 0 0 1 -52.5,-67.2 L-25.3,-20.1 A32.4,32.4 0 0 0 -30.1,-11.8Z M-4.7,-32.0 L-31.9,-79.1 A85.3,85.3 0 0 1 31.9,-79.1 L4.7,-32.0 A32.4,32.4 0 0 0 -4.7,-32.0Z M25.3,-20.1 L52.5,-67.2 A85.3,85.3 0 0 1 84.5,-11.8 L30.1,-11.8 A32.4,32.4 0 0 0 25.3,-20.1Z"/></g><g id="cog-18-0"><circle r="60" fill="none"/><path fill-rule="evenodd" d="M46.2,-4.8 L59.8,-3.5 L59.8,3.5 L46.2,4.8 L45.1,11.2 L57.5,17.1 L55.0,23.8 L41.7,20.3 L38.5,26.0 L48.1,35.7 L43.5,41.2 L32.3,33.4 L27.3,37.6 L33.0,50.0 L26.8,53.6 L18.9,42.4 L12.8,44.7 L13.9,58.3 L6.9,59.6 L3.2,46.3 L-3.2,46.3 L-6.9,59.6 L-13.9,58.3 L-12.8,44.7 L-18.9,42.4 L-26.8,53.6 L-33.0,50.0 L-27.3,37.6 L-32.3,33.4 L-43.5,41.2 L-48.1,35.7 L-38.5,26.0 L-41.7,20.3 L-55.0,23.8 L-57.5,17.1 L-45.1,11.2 L-46.2,4.8 L-59.8,3.5 L-59.8,-3.5 L-46.2,-4.8 L-45.1,-11.2 L-57.5,-17.1 L-55.0,-23.8 L-41.7,-20.3 L-38.5,-26.0 L-48.1,-35.7 L-43.5,-41.2 L-32.3,-33.4 L-27.3,-37.6 L-33.0,-50.0 L-26.8,-53.6 L-18.9,-42.4 L-12.8,-44.7 L-13.9,-58.3 L-6.9,-59.6 L-3.2,-46.3 L3.2,-46.3 L6.9,-59.6 L13.9,-58.3 L12.8,-44.7 L18.9,-42.4 L26.8,-53.6 L33.0,-50.0 L27.3,-37.6 L32.3,-33.4 L43.5,-41.2 L48.1,-35.7 L38.5,-26.0 L41.7,-20.3 L55.0,-23.8 L57.5,-17.1 L45.1,-11.2Z M8.6,0 A8.6,8.6 0 1 0 -8.6,0 A8.6,8.6 0 1 0 8.6,0Z"/></g><g id="cog-26-5"><circle r="84" fill="none"/><path fill-rule="evenodd" d="M70.3,-5.1 L83.9,-3.4 L83.9,3.4 L70.3,5.1 L69.4,11.8 L82.3,16.7 L80.6,23.4 L67.0,21.7 L64.6,28.1 L75.9,35.9 L72.7,42.0 L59.8,37.2 L56.0,42.8 L65.1,53.0 L60.5,58.2 L49.2,50.4 L44.1,54.9 L50.5,67.1 L44.8,71.0 L35.7,60.7 L29.7,63.9 L32.9,77.2 L26.5,79.7 L20.1,67.5 L13.5,69.1 L13.5,82.9 L6.6,83.7 L3.4,70.4 L-3.4,70.4 L-6.6,83.7 L-13.5,82.9 L-13.5,69.1 L-20.1,67.5 L-26.5,79.7 L-32.9,77.2 L-29.7,63.9 L-35.7,60.7 L-44.8,71.0 L-50.5,67.1 L-44.1,54.9 L-49.2,50.4 L-60.5,58.2 L-65.1,53.0 L-56.0,42.8 L-59.8,37.2 L-72.7,42.0 L-75.9,35.9 L-64.6,28.1 L-67.0,21.7 L-80.6,23.4 L-82.3,16.7 L-69.4,11.8 L-70.3,5.1 L-83.9,3.4 L-83.9,-3.4 L-70.3,-5.1 L-69.4,-11.8 L-82.3,-16.7 L-80.6,-23.4 L-67.0,-21.7 L-64.6,-28.1 L-75.9,-35.9 L-72.7,-42.0 L-59.8,-37.2 L-56.0,-42.8 L-65.1,-53.0 L-60.5,-58.2 L-49.2,-50.4 L-44.1,-54.9 L-50.5,-67.1 L-44.8,-71.0 L-35.7,-60.7 L-29.7,-63.9 L-32.9,-77.2 L-26.5,-79.7 L-20.1,-67.5 L-13.5,-69.1 L-13.5,-82.9 L-6.6,-83.7 L-3.4,-70.4 L3.4,-70.4 L6.6,-83.7 L13.5,-82.9 L13.5,-69.1 L20.1,-67.5 L26.5,-79.7 L32.9,-77.2 L29.7,-63.9 L35.7,-60.7 L44.8,-71.0 L50.5,-67.1 L44.1,-54.9 L49.2,-50.4 L60.5,-58.2 L65.1,-53.0 L56.0,-42.8 L59.8,-37.2 L72.7,-42.0 L75.9,-35.9 L64.6,-28.1 L67.0,-21.7 L80.6,-23.4 L82.3,-16.7 L69.4,-11.8Z M12.4,0 A12.4,12.4 0 1 0 -12.4,0 A12.4,12.4 0 1 0 12.4,0Z M21.7,8.5 L58.9,8.5 A59.5,59.5 0 0 1 26.3,53.4 L14.8,18.0 A23.4,23.4 0 0 0 21.7,8.5Z M-1.4,23.3 L10.0,58.7 A59.5,59.5 0 0 1 -42.6,41.6 L-12.5,19.7 A23.4,23.4 0 0 0 -1.4,23.3Z M-22.6,5.8 L-52.7,27.7 A59.5,59.5 0 0 1 -52.7,-27.7 L-22.6,-5.8 A23.4,23.4 0 0 0 -22.6,5.8Z M-12.5,-19.7 L-42.6,-41.6 A59.5,59.5 0 0 1 10.0,-58.7 L-1.4,-23.3 A23.4,23.4 0 0 0 -12.5,-19.7Z M14.8,-18.0 L26.3,-53.4 A59.5,59.5 0 0 1 58.9,-8.5 L21.7,-8.5 A23.4,23.4 0 0 0 14.8,-18.0Z"/></g><g id="cog-14-0"><circle r="48" fill="none"/><path fill-rule="evenodd" d="M34.1,-4.6 L47.8,-3.6 L47.8,3.6 L34.1,4.6 L32.8,10.6 L44.7,17.4 L41.5,24.0 L28.7,19.0 L24.9,23.8 L32.7,35.1 L26.9,39.7 L17.7,29.6 L12.1,32.3 L14.2,45.8 L7.0,47.4 L3.0,34.3 L-3.0,34.3 L-7.0,47.4 L-14.2,45.8 L-12.1,32.3 L-17.7,29.6 L-26.9,39.7 L-32.7,35.1 L-24.9,23.8 L-28.7,19.0 L-41.5,24.0 L-44.7,17.4 L-32.8,10.6 L-34.1,4.6 L-47.8,3.6 L-47.8,-3.6 L-34.1,-4.6 L-32.8,-10.6 L-44.7,-17.4 L-41.5,-24.0 L-28.7,-19.0 L-24.9,-23.8 L-32.7,-35.1 L-26.9,-39.7 L-17.7,-29.6 L-12.1,-32.3 L-14.2,-45.8 L-7.0,-47.4 L-3.0,-34.3 L3.0,-34.3 L7.0,-47.4 L14.2,-45.8 L12.1,-32.3 L17.7,-29.6 L26.9,-39.7 L32.7,-35.1 L24.9,-23.8 L28.7,-19.0 L41.5,-24.0 L44.7,-17.4 L32.8,-10.6Z M6.7,0 A6.7,6.7 0 1 0 -6.7,0 A6.7,6.7 0 1 0 6.7,0Z"/></g><g id="cog-22-5"><circle r="72" fill="none"/><path fill-rule="evenodd" d="M58.2,-5.0 L71.9,-3.4 L71.9,3.4 L58.2,5.0 L57.3,11.6 L69.9,16.9 L68.0,23.6 L54.5,21.2 L51.7,27.3 L62.3,35.9 L58.6,41.8 L46.3,35.7 L41.9,40.7 L49.7,52.0 L44.4,56.6 L34.3,47.3 L28.7,50.9 L33.0,63.9 L26.7,66.8 L19.6,55.1 L13.2,56.9 L13.6,70.6 L6.7,71.6 L3.3,58.4 L-3.3,58.4 L-6.7,71.6 L-13.6,70.6 L-13.2,56.9 L-19.6,55.1 L-26.7,66.8 L-33.0,63.9 L-28.7,50.9 L-34.3,47.3 L-44.4,56.6 L-49.7,52.0 L-41.9,40.7 L-46.3,35.7 L-58.6,41.8 L-62.3,35.9 L-51.7,27.3 L-54.5,21.2 L-68.0,23.6 L-69.9,16.9 L-57.3,11.6 L-58.2,5.0 L-71.9,3.4 L-71.9,-3.4 L-58.2,-5.0 L-57.3,-11.6 L-69.9,-16.9 L-68.0,-23.6 L-54.5,-21.2 L-51.7,-27.3 L-62.3,-35.9 L-58.6,-41.8 L-46.3,-35.7 L-41.9,-40.7 L-49.7,-52.0 L-44.4,-56.6 L-34.3,-47.3 L-28.7,-50.9 L-33.0,-63.9 L-26.7,-66.8 L-19.6,-55.1 L-13.2,-56.9 L-13.6,-70.6 L-6.7,-71.6 L-3.3,-58.4 L3.3,-58.4 L6.7,-71.6 L13.6,-70.6 L13.2,-56.9 L19.6,-55.1 L26.7,-66.8 L33.0,-63.9 L28.7,-50.9 L34.3,-47.3 L44.4,-56.6 L49.7,-52.0 L41.9,-40.7 L46.3,-35.7 L58.6,-41.8 L62.3,-35.9 L51.7,-27.3 L54.5,-21.2 L68.0,-23.6 L69.9,-16.9 L57.3,-11.6Z M10.5,0 A10.5,10.5 0 1 0 -10.5,0 A10.5,10.5 0 1 0 10.5,0Z M18.4,7.2 L48.7,7.2 A49.2,49.2 0 0 1 21.9,44.0 L12.6,15.2 A19.8,19.8 0 0 0 18.4,7.2Z M-1.2,19.7 L8.1,48.5 A49.2,49.2 0 0 1 -35.1,34.5 L-10.6,16.7 A19.8,19.8 0 0 0 -1.2,19.7Z M-19.1,4.9 L-43.6,22.7 A49.2,49.2 0 0 1 -43.6,-22.7 L-19.1,-4.9 A19.8,19.8 0 0 0 -19.1,4.9Z M-10.6,-16.7 L-35.1,-34.5 A49.2,49.2 0 0 1 8.1,-48.5 L-1.2,-19.7 A19.8,19.8 0 0 0 -10.6,-16.7Z M12.6,-15.2 L21.9,-44.0 A49.2,49.2 0 0 1 48.7,-7.2 L18.4,-7.2 A19.8,19.8 0 0 0 12.6,-15.2Z"/></g><g id="cog-30-6"><circle r="96" fill="none"/><path fill-rule="evenodd" d="M82.3,-5.1 L95.9,-3.4 L95.9,3.4 L82.3,5.1 L81.6,12.0 L94.5,16.6 L93.1,23.2 L79.4,22.1 L77.3,28.7 L89.0,35.9 L86.2,42.1 L73.1,38.2 L69.6,44.2 L79.6,53.6 L75.6,59.1 L63.5,52.5 L58.9,57.7 L66.7,69.0 L61.6,73.5 L51.2,64.6 L45.6,68.7 L50.9,81.3 L45.0,84.7 L36.6,73.9 L30.3,76.7 L32.9,90.1 L26.4,92.3 L20.5,79.9 L13.7,81.3 L13.4,95.0 L6.6,95.7 L3.4,82.4 L-3.4,82.4 L-6.6,95.7 L-13.4,95.0 L-13.7,81.3 L-20.5,79.9 L-26.4,92.3 L-32.9,90.1 L-30.3,76.7 L-36.6,73.9 L-45.0,84.7 L-50.9,81.3 L-45.6,68.7 L-51.2,64.6 L-61.6,73.5 L-66.7,69.0 L-58.9,57.7 L-63.5,52.5 L-75.6,59.1 L-79.6,53.6 L-69.6,44.2 L-73.1,38.2 L-86.2,42.1 L-89.0,35.9 L-77.3,28.7 L-79.4,22.1 L-93.1,23.2 L-94.5,16.6 L-81.6,12.0 L-82.3,5.1 L-95.9,3.4 L-95.9,-3.4 L-82.3,-5.1 L-81.6,-12.0 L-94.5,-16.6 L-93.1,-23.2 L-79.4,-22.1 L-77.3,-28.7 L-89.0,-35.9 L-86.2,-42.1 L-73.1,-38.2 L-69.6,-44.2 L-79.6,-53.6 L-75.6,-59.1 L-63.5,-52.5 L-58.9,-57.7 L-66.7,-69.0 L-61.6,-73.5 L-51.2,-64.6 L-45.6,-68.7 L-50.9,-81.3 L-45.0,-84.7 L-36.6,-73.9 L-30.3,-76.7 L-32.9,-90.1 L-26.4,-92.3 L-20.5,-79.9 L-13.7,-81.3 L-13.4,-95.0 L-6.6,-95.7 L-3.4,-82.4 L3.4,-82.4 L6.6,-95.7 L13.4,-95.0 L13.7,-81.3 L20.5,-79.9 L26.4,-92.3 L32.9,-90.1 L30.3,-76.7 L36.6,-73.9 L45.0,-84.7 L50.9,-81.3 L45.6,-68.7 L51.2,-64.6 L61.6,-73.5 L66.7,-69.0 L58.9,-57.7 L63.5,-52.5 L75.6,-59.1 L79.6,-53.6 L69.6,-44.2 L73.1,-38.2 L86.2,-42.1 L89.0,-35.9 L77.3,-28.7 L79.4,-22.1 L93.1,-23.2 L94.5,-16.6 L81.6,-12.0Z M14.4,0 A14.4,14.4 0 1 0 -14.4,0 A14.4,14.4 0 1 0 14.4,0Z M25.1,9.9 L69.2,9.9 A69.9,69.9 0 0 1 43.1,54.9 L21.1,16.8 A27.0,27.0 0 0 0 25.1,9.9Z M3.9,26.7 L26.0,64.8 A69.9,69.9 0 0 1 -26.0,64.8 L-3.9,26.7 A27.0,27.0 0 0 0 3.9,26.7Z M-21.1,16.8 L-43.1,54.9 A69.9,69.9 0 0 1 -69.2,9.9 L-25.1,9.9 A27.0,27.0 0 0 0 -21.1,16.8Z M-25.1,-9.9 L-69.2,-9.9 A69.9,69.9 0 0 1 -43.1,-54.9 L-21.1,-16.8 A27.0,27.0 0 0 0 -25.1,-9.9Z M-3.9,-26.7 L-26.0,-64.8 A69.9,69.9 0 0 1 26.0,-64.8 L3.9,-26.7 A27.0,27.0 0 0 0 -3.9,-26.7Z M21.1,-16.8 L43.1,-54.9 A69.9,69.9 0 0 1 69.2,-9.9 L25.1,-9.9 A27.0,27.0 0 0 0 21.1,-16.8Z"/></g><g id="cog-28-6"><circle r="90" fill="none"/><path fill-rule="evenodd" d="M76.3,-5.1 L89.9,-3.4 L89.9,3.4 L76.3,5.1 L75.5,11.9 L88.4,16.6 L86.9,23.3 L73.2,22.0 L71.0,28.4 L82.5,35.9 L79.5,42.1 L66.5,37.7 L62.8,43.5 L72.4,53.3 L68.1,58.7 L56.4,51.6 L51.6,56.4 L58.7,68.1 L53.3,72.4 L43.5,62.8 L37.7,66.5 L42.1,79.5 L35.9,82.5 L28.4,71.0 L22.0,73.2 L23.3,86.9 L16.6,88.4 L11.9,75.5 L5.1,76.3 L3.4,89.9 L-3.4,89.9 L-5.1,76.3 L-11.9,75.5 L-16.6,88.4 L-23.3,86.9 L-22.0,73.2 L-28.4,71.0 L-35.9,82.5 L-42.1,79.5 L-37.7,66.5 L-43.5,62.8 L-53.3,72.4 L-58.7,68.1 L-51.6,56.4 L-56.4,51.6 L-68.1,58.7 L-72.4,53.3 L-62.8,43.5 L-66.5,37.7 L-79.5,42.1 L-82.5,35.9 L-71.0,28.4 L-73.2,22.0 L-86.9,23.3 L-88.4,16.6 L-75.5,11.9 L-76.3,5.1 L-89.9,3.4 L-89.9,-3.4 L-76.3,-5.1 L-75.5,-11.9 L-88.4,-16.6 L-86.9,-23.3 L-73.2,-22.0 L-71.0,-28.4 L-82.5,-35.9 L-79.5,-42.1 L-66.5,-37.7 L-62.8,-43.5 L-72.4,-53.3 L-68.1,-58.7 L-56.4,-51.6 L-51.6,-56.4 L-58.7,-68.1 L-53.3,-72.4 L-43.5,-62.8 L-37.7,-66.5 L-42.1,-79.5 L-35.9,-82.5 L-28.4,-71.0 L-22.0,-73.2 L-23.3,-86.9 L-16.6,-88.4 L-11.9,-75.5 L-5.1,-76.3 L-3.4,-89.9 L3.4,-89.9 L5.1,-76.3 L11.9,-75.5 L16.6,-88.4 L23.3,-86.9 L22.0,-73.2 L28.4,-71.0 L35.9,-82.5 L42.1,-79.5 L37.7,-66.5 L43.5,-62.8 L53.3,-72.4 L58.7,-68.1 L51.6,-56.4 L56.4,-51.6 L68.1,-58.7 L72.4,-53.3 L62.8,-43.5 L66.5,-37.7 L79.5,-42.1 L82.5,-35.9 L71.0,-28.4 L73.2,-22.0 L86.9,-23.3 L88.4,-16.6 L75.5,-11.9Z M13.4,0 A13.4,13.4 0 1 0 -13.4,0 A13.4,13.4 0 1 0 13.4,0Z M23.4,9.2 L64.0,9.2 A64.7,64.7 0 0 1 40.0,50.8 L19.7,15.6 A25.2,25.2 0 0 0 23.4,9.2Z M3.7,24.9 L24.0,60.1 A64.7,64.7 0 0 1 -24.0,60.1 L-3.7,24.9 A25.2,25.2 0 0 0 3.7,24.9Z M-19.7,15.6 L-40.0,50.8 A64.7,64.7 0 0 1 -64.0,9.2 L-23.4,9.2 A25.2,25.2 0 0 0 -19.7,15.6Z M-23.4,-9.2 L-64.0,-9.2 A64.7,64.7 0 0 1 -40.0,-50.8 L-19.7,-15.6 A25.2,25.2 0 0 0 -23.4,-9.2Z M-3.7,-24.9 L-24.0,-60.1 A64.7,64.7 0 0 1 24.0,-60.1 L3.7,-24.9 A25.2,25.2 0 0 0 -3.7,-24.9Z M19.7,-15.6 L40.0,-50.8 A64.7,64.7 0 0 1 64.0,-9.2 L23.4,-9.2 A25.2,25.2 0 0 0 19.7,-15.6Z"/></g><g id="cog-12-0"><circle r="42" fill="none"/><path fill-rule="evenodd" d="M28.1,-4.4 L41.8,-3.7 L41.8,3.7 L28.1,4.4 L26.6,10.2 L38.1,17.6 L34.3,24.1 L22.1,17.9 L17.9,22.1 L24.1,34.3 L17.6,38.1 L10.2,26.6 L4.4,28.1 L3.7,41.8 L-3.7,41.8 L-4.4,28.1 L-10.2,26.6 L-17.6,38.1 L-24.1,34.3 L-17.9,22.1 L-22.1,17.9 L-34.3,24.1 L-38.1,17.6 L-26.6,10.2 L-28.1,4.4 L-41.8,3.7 L-41.8,-3.7 L-28.1,-4.4 L-26.6,-10.2 L-38.1,-17.6 L-34.3,-24.1 L-22.1,-17.9 L-17.9,-22.1 L-24.1,-34.3 L-17.6,-38.1 L-10.2,-26.6 L-4.4,-28.1 L-3.7,-41.8 L3.7,-41.8 L4.4,-28.1 L10.2,-26.6 L17.6,-38.1 L24.1,-34.3 L17.9,-22.1 L22.1,-17.9 L34.3,-24.1 L38.1,-17.6 L26.6,-10.2Z M5.7,0 A5.7,5.7 0 1 0 -5.7,0 A5.7,5.7 0 1 0 5.7,0Z"/></g><g id="cog-20-5"><circle r="66" fill="none"/><path fill-rule="evenodd" d="M52.2,-4.9 L65.9,-3.5 L65.9,3.5 L52.2,4.9 L51.2,11.4 L63.7,17.0 L61.5,23.7 L48.1,20.8 L45.1,26.7 L55.3,35.8 L51.2,41.5 L39.3,34.7 L34.7,39.3 L41.5,51.2 L35.8,55.3 L26.7,45.1 L20.8,48.1 L23.7,61.5 L17.0,63.7 L11.4,51.2 L4.9,52.2 L3.5,65.9 L-3.5,65.9 L-4.9,52.2 L-11.4,51.2 L-17.0,63.7 L-23.7,61.5 L-20.8,48.1 L-26.7,45.1 L-35.8,55.3 L-41.5,51.2 L-34.7,39.3 L-39.3,34.7 L-51.2,41.5 L-55.3,35.8 L-45.1,26.7 L-48.1,20.8 L-61.5,23.7 L-63.7,17.0 L-51.2,11.4 L-52.2,4.9 L-65.9,3.5 L-65.9,-3.5 L-52.2,-4.9 L-51.2,-11.4 L-63.7,-17.0 L-61.5,-23.7 L-48.1,-20.8 L-45.1,-26.7 L-55.3,-35.8 L-51.2,-41.5 L-39.3,-34.7 L-34.7,-39.3 L-41.5,-51.2 L-35.8,-55.3 L-26.7,-45.1 L-20.8,-48.1 L-23.7,-61.5 L-17.0,-63.7 L-11.4,-51.2 L-4.9,-52.2 L-3.5,-65.9 L3.5,-65.9 L4.9,-52.2 L11.4,-51.2 L17.0,-63.7 L23.7,-61.5 L20.8,-48.1 L26.7,-45.1 L35.8,-55.3 L41.5,-51.2 L34.7,-39.3 L39.3,-34.7 L51.2,-41.5 L55.3,-35.8 L45.1,-26.7 L48.1,-20.8 L61.5,-23.7 L63.7,-17.0 L51.2,-11.4Z M9.6,0 A9.6,9.6 0 1 0 -9.6,0 A9.6,9.6 0 1 0 9.6,0Z M16.7,6.6 L43.6,6.6 A44.1,44.1 0 0 1 19.7,39.4 L11.4,13.8 A18.0,18.0 0 0 0 16.7,6.6Z M-1.1,17.9 L7.2,43.5 A44.1,44.1 0 0 1 -31.4,30.9 L-9.6,15.1 A18.0,18.0 0 0 0 -1.1,17.9Z M-17.4,4.5 L-39.1,20.2 A44.1,44.1 0 0 1 -39.1,-20.2 L-17.4,-4.5 A18.0,18.0 0 0 0 -17.4,4.5Z M-9.6,-15.1 L-31.4,-30.9 A44.1,44.1 0 0 1 7.2,-43.5 L-1.1,-17.9 A18.0,18.0 0 0 0 -9.6,-15.1Z M11.4,-13.8 L19.7,-39.4 A44.1,44.1 0 0 1 43.6,-6.6 L16.7,-6.6 A18.0,18.0 0 0 0 11.4,-13.8Z"/></g><g id="cog-16-0"><circle r="54" fill="none"/><path fill-rule="evenodd" d="M40.2,-4.7 L53.8,-3.6 L53.8,3.6 L40.2,4.7 L38.9,10.9 L51.1,17.2 L48.4,23.9 L35.3,19.7 L31.8,25.0 L40.6,35.5 L35.5,40.6 L25.0,31.8 L19.7,35.3 L23.9,48.4 L17.2,51.1 L10.9,38.9 L4.7,40.2 L3.6,53.8 L-3.6,53.8 L-4.7,40.2 L-10.9,38.9 L-17.2,51.1 L-23.9,48.4 L-19.7,35.3 L-25.0,31.8 L-35.5,40.6 L-40.6,35.5 L-31.8,25.0 L-35.3,19.7 L-48.4,23.9 L-51.1,17.2 L-38.9,10.9 L-40.2,4.7 L-53.8,3.6 L-53.8,-3.6 L-40.2,-4.7 L-38.9,-10.9 L-51.1,-17.2 L-48.4,-23.9 L-35.3,-19.7 L-31.8,-25.0 L-40.6,-35.5 L-35.5,-40.6 L-25.0,-31.8 L-19.7,-35.3 L-23.9,-48.4 L-17.2,-51.1 L-10.9,-38.9 L-4.7,-40.2 L-3.6,-53.8 L3.6,-53.8 L4.7,-40.2 L10.9,-38.9 L17.2,-51.1 L23.9,-48.4 L19.7,-35.3 L25.0,-31.8 L35.5,-40.6 L40.6,-35.5 L31.8,-25.0 L35.3,-19.7 L48.4,-23.9 L51.1,-17.2 L38.9,-10.9Z M7.6,0 A7.6,7.6 0 1 0 -7.6,0 A7.6,7.6 0 1 0 7.6,0Z"/></g><g id="cog-56-8"><circle r="174" fill="none"/><path fill-rule="evenodd" d="M160.4,-5.4 L173.9,-3.3 L173.9,3.3 L160.4,5.4 L160.0,12.5 L173.2,16.1 L172.5,22.7 L158.8,23.3 L157.5,30.4 L170.3,35.4 L168.8,41.9 L155.1,40.9 L153.1,47.8 L165.3,54.3 L163.1,60.5 L149.6,58.0 L146.8,64.7 L158.1,72.4 L155.3,78.4 L142.1,74.4 L138.7,80.7 L149.0,89.7 L145.5,95.3 L132.9,89.9 L128.7,95.7 L138.0,105.8 L133.9,111.0 L122.0,104.2 L117.2,109.6 L125.3,120.6 L120.6,125.3 L109.6,117.2 L104.2,122.0 L111.0,133.9 L105.8,138.0 L95.7,128.7 L89.9,132.9 L95.3,145.5 L89.7,149.0 L80.7,138.7 L74.4,142.1 L78.4,155.3 L72.4,158.1 L64.7,146.8 L58.0,149.6 L60.5,163.1 L54.3,165.3 L47.8,153.1 L40.9,155.1 L41.9,168.8 L35.4,170.3 L30.4,157.5 L23.3,158.8 L22.7,172.5 L16.1,173.2 L12.5,160.0 L5.4,160.4 L3.3,173.9 L-3.3,173.9 L-5.4,160.4 L-12.5,160.0 L-16.1,173.2 L-22.7,172.5 L-23.3,158.8 L-30.4,157.5 L-35.4,170.3 L-41.9,168.8 L-40.9,155.1 L-47.8,153.1 L-54.3,165.3 L-60.5,163.1 L-58.0,149.6 L-64.7,146.8 L-72.4,158.1 L-78.4,155.3 L-74.4,142.1 L-80.7,138.7 L-89.7,149.0 L-95.3,145.5 L-89.9,132.9 L-95.7,128.7 L-105.8,138.0 L-111.0,133.9 L-104.2,122.0 L-109.6,117.2 L-120.6,125.3 L-125.3,120.6 L-117.2,109.6 L-122.0,104.2 L-133.9,111.0 L-138.0,105.8 L-128.7,95.7 L-132.9,89.9 L-145.5,95.3 L-149.0,89.7 L-138.7,80.7 L-142.1,74.4 L-155.3,78.4 L-158.1,72.4 L-146.8,64.7 L-149.6,58.0 L-163.1,60.5 L-165.3,54.3 L-153.1,47.8 L-155.1,40.9 L-168.8,41.9 L-170.3,35.4 L-157.5,30.4 L-158.8,23.3 L-172.5,22.7 L-173.2,16.1 L-160.0,12.5 L-160.4,5.4 L-173.9,3.3 L-173.9,-3.3 L-160.4,-5.4 L-160.0,-12.5 L-173.2,-16.1 L-172.5,-22.7 L-158.8,-23.3 L-157.5,-30.4 L-170.3,-35.4 L-168.8,-41.9 L-155.1,-40.9 L-153.1,-47.8 L-165.3,-54.3 L-163.1,-60.5 L-149.6,-58.0 L-146.8,-64.7 L-158.1,-72.4 L-155.3,-78.4 L-142.1,-74.4 L-138.7,-80.7 L-149.0,-89.7 L-145.5,-95.3 L-132.9,-89.9 L-128.7,-95.7 L-138.0,-105.8 L-133.9,-111.0 L-122.0,-104.2 L-117.2,-109.6 L-125.3,-120.6 L-120.6,-125.3 L-109.6,-117.2 L-104.2,-122.0 L-111.0,-133.9 L-105.8,-138.0 L-95.7,-128.7 L-89.9,-132.9 L-95.3,-145.5 L-89.7,-149.0 L-80.7,-138.7 L-74.4,-142.1 L-78.4,-155.3 L-72.4,-158.1 L-64.7,-146.8 L-58.0,-149.6 L-60.5,-163.1 L-54.3,-165.3 L-47.8,-153.1 L-40.9,-155.1 L-41.9,-168.8 L-35.4,-170.3 L-30.4,-157.5 L-23.3,-158.8 L-22.7,-172.5 L-16.1,-173.2 L-12.5,-160.0 L-5.4,-160.4 L-3.3,-173.9 L3.3,-173.9 L5.4,-160.4 L12.5,-160.0 L16.1,-173.2 L22.7,-172.5 L23.3,-158.8 L30.4,-157.5 L35.4,-170.3 L41.9,-168.8 L40.9,-155.1 L47.8,-153.1 L54.3,-165.3 L60.5,-163.1 L58.0,-149.6 L64.7,-146.8 L72.4,-158.1 L78.4,-155.3 L74.4,-142.1 L80.7,-138.7 L89.7,-149.0 L95.3,-145.5 L89.9,-132.9 L95.7,-128.7 L105.8,-138.0 L111.0,-133.9 L104.2,-122.0 L109.6,-117.2 L120.6,-125.3 L125.3,-120.6 L117.2,-109.6 L122.0,-104.2 L133.9,-111.0 L138.0,-105.8 L128.7,-95.7 L132.9,-89.9 L145.5,-95.3 L149.0,-89.7 L138.7,-80.7 L142.1,-74.4 L155.3,-78.4 L158.1,-72.4 L146.8,-64.7 L149.6,-58.0 L163.1,-60.5 L165.3,-54.3 L153.1,-47.8 L155.1,-40.9 L168.8,-41.9 L170.3,-35.4 L157.5,-30.4 L158.8,-23.3 L172.5,-22.7 L173.2,-16.1 L160.0,-12.5Z M26.8,0 A26.8,26.8 0 1 0 -26.8,0 A26.8,26.8 0 1 0 26.8,0Z M46.8,18.4 L135.7,18.4 A136.9,136.9 0 0 1 109.0,82.9 L46.2,20.0 A50.4,50.4 0 0 0 46.8,18.4Z M20.0,46.2 L82.9,109.0 A136.9,136.9 0 0 1 18.4,135.7 L18.4,46.8 A50.4,50.4 0 0 0 20.0,46.2Z M-18.4,46.8 L-18.4,135.7 A136.9,136.9 0 0 1 -82.9,109.0 L-20.0,46.2 A50.4,50.4 0 0 0 -18.4,46.8Z M-46.2,20.0 L-109.0,82.9 A136.9,136.9 0 0 1 -135.7,18.4 L-46.8,18.4 A50.4,50.4 0 0 0 -46.2,20.0Z M-46.8,-18.4 L-135.7,-18.4 A136.9,136.9 0 0 1 -109.0,-82.9 L-46.2,-20.0 A50.4,50.4 0 0 0 -46.8,-18.4Z M-20.0,-46.2 L-82.9,-109.0 A136.9,136.9 0 0 1 -18.4,-135.7 L-18.4,-46.8 A50.4,50.4 0 0 0 -20.0,-46.2Z M18.4,-46.8 L18.4,-135.7 A136.9,136.9 0 0 1 82.9,-109.0 L20.0,-46.2 A50.4,50.4 0 0 0 18.4,-46.8Z M46.2,-20.0 L109.0,-82.9 A136.9,136.9 0 0 1 135.7,-18.4 L46.8,-18.4 A50.4,50.4 0 0 0 46.2,-20.0Z"/></g><g id="cog-10-0"><circle r="36" fill="none"/><path fill-rule="evenodd" d="M22.1,-4.2 L35.7,-3.8 L35.7,3.8 L22.1,4.2 L20.3,9.5 L31.2,17.9 L26.7,24.1 L15.4,16.4 L10.8,19.7 L14.7,32.8 L7.4,35.2 L2.8,22.3 L-2.8,22.3 L-7.4,35.2 L-14.7,32.8 L-10.8,19.7 L-15.4,16.4 L-26.7,24.1 L-31.2,17.9 L-20.3,9.5 L-22.1,4.2 L-35.7,3.8 L-35.7,-3.8 L-22.1,-4.2 L-20.3,-9.5 L-31.2,-17.9 L-26.7,-24.1 L-15.4,-16.4 L-10.8,-19.7 L-14.7,-32.8 L-7.4,-35.2 L-2.8,-22.3 L2.8,-22.3 L7.4,-35.2 L14.7,-32.8 L10.8,-19.7 L15.4,-16.4 L26.7,-24.1 L31.2,-17.9 L20.3,-9.5Z M4.8,0 A4.8,4.8 0 1 0 -4.8,0 A4.8,4.8 0 1 0 4.8,0Z"/></g><g id="cog-8-0"><circle r="30" fill="none"/><path fill-rule="evenodd" d="M16.0,-3.8 L29.7,-3.9 L29.7,3.9 L16.0,3.8 L14.0,8.6 L23.8,18.2 L18.2,23.8 L8.6,14.0 L3.8,16.0 L3.9,29.7 L-3.9,29.7 L-3.8,16.0 L-8.6,14.0 L-18.2,23.8 L-23.8,18.2 L-14.0,8.6 L-16.0,3.8 L-29.7,3.9 L-29.7,-3.9 L-16.0,-3.8 L-14.0,-8.6 L-23.8,-18.2 L-18.2,-23.8 L-8.6,-14.0 L-3.8,-16.0 L-3.9,-29.7 L3.9,-29.7 L3.8,-16.0 L8.6,-14.0 L18.2,-23.8 L23.8,-18.2 L14.0,-8.6Z M4.5,0 A4.5,4.5 0 1 0 -4.5,0 A4.5,4.5 0 1 0 4.5,0Z"/></g><g id="cog-18-5"><circle r="60" fill="none"/><path fill-rule="evenodd" d="M46.2,-4.8 L59.8,-3.5 L59.8,3.5 L46.2,4.8 L45.1,11.2 L57.5,17.1 L55.0,23.8 L41.7,20.3 L38.5,26.0 L48.1,35.7 L43.5,41.2 L32.3,33.4 L27.3,37.6 L33.0,50.0 L26.8,53.6 L18.9,42.4 L12.8,44.7 L13.9,58.3 L6.9,59.6 L3.2,46.3 L-3.2,46.3 L-6.9,59.6 L-13.9,58.3 L-12.8,44.7 L-18.9,42.4 L-26.8,53.6 L-33.0,50.0 L-27.3,37.6 L-32.3,33.4 L-43.5,41.2 L-48.1,35.7 L-38.5,26.0 L-41.7,20.3 L-55.0,23.8 L-57.5,17.1 L-45.1,11.2 L-46.2,4.8 L-59.8,3.5 L-59.8,-3.5 L-46.2,-4.8 L-45.1,-11.2 L-57.5,-17.1 L-55.0,-23.8 L-41.7,-20.3 L-38.5,-26.0 L-48.1,-35.7 L-43.5,-41.2 L-32.3,-33.4 L-27.3,-37.6 L-33.0,-50.0 L-26.8,-53.6 L-18.9,-42.4 L-12.8,-44.7 L-13.9,-58.3 L-6.9,-59.6 L-3.2,-46.3 L3.2,-46.3 L6.9,-59.6 L13.9,-58.3 L12.8,-44.7 L18.9,-42.4 L26.8,-53.6 L33.0,-50.0 L27.3,-37.6 L32.3,-33.4 L43.5,-41.2 L48.1,-35.7 L38.5,-26.0 L41.7,-20.3 L55.0,-23.8 L57.5,-17.1 L45.1,-11.2Z M8.6,0 A8.6,8.6 0 1 0 -8.6,0 A8.6,8.6 0 1 0 8.6,0Z M15.0,5.9 L38.4,5.9 A38.9,38.9 0 0 1 17.5,34.7 L10.3,12.5 A16.2,16.2 0 0 0 15.0,5.9Z M-0.9,16.1 L6.2,38.4 A38.9,38.9 0 0 1 -27.6,27.4 L-8.7,13.6 A16.2,16.2 0 0 0 -0.9,16.1Z M-15.6,4.0 L-34.6,17.8 A38.9,38.9 0 0 1 -34.6,-17.8 L-15.6,-4.0 A16.2,16.2 0 0 0 -15.6,4.0Z M-8.7,-13.6 L-27.6,-27.4 A38.9,38.9 0 0 1 6.2,-38.4 L-0.9,-16.1 A16.2,16.2 0 0 0 -8.7,-13.6Z M10.3,-12.5 L17.5,-34.7 A38.9,38.9 0 0 1 38.4,-5.9 L15.0,-5.9 A16.2,16.2 0 0 0 10.3,-12.5Z"/></g><g id="cog-20-6"><circle r="66" fill="none"/><path fill-rule="evenodd" d="M52.2,-4.9 L65.9,-3.5 L65.9,3.5 L52.2,4.9 L51.2,11.4 L63.7,17.0 L61.5,23.7 L48.1,20.8 L45.1,26.7 L55.3,35.8 L51.2,41.5 L39.3,34.7 L34.7,39.3 L41.5,51.2 L35.8,55.3 L26.7,45.1 L20.8,48.1 L23.7,61.5 L17.0,63.7 L11.4,51.2 L4.9,52.2 L3.5,65.9 L-3.5,65.9 L-4.9,52.2 L-11.4,51.2 L-17.0,63.7 L-23.7,61.5 L-20.8,48.1 L-26.7,45.1 L-35.8,55.3 L-41.5,51.2 L-34.7,39.3 L-39.3,34.7 L-51.2,41.5 L-55.3,35.8 L-45.1,26.7 L-48.1,20.8 L-61.5,23.7 L-63.7,17.0 L-51.2,11.4 L-52.2,4.9 L-65.9,3.5 L-65.9,-3.5 L-52.2,-4.9 L-51.2,-11.4 L-63.7,-17.0 L-61.5,-23.7 L-48.1,-20.8 L-45.1,-26.7 L-55.3,-35.8 L-51.2,-41.5 L-39.3,-34.7 L-34.7,-39.3 L-41.5,-51.2 L-35.8,-55.3 L-26.7,-45.1 L-20.8,-48.1 L-23.7,-61.5 L-17.0,-63.7 L-11.4,-51.2 L-4.9,-52.2 L-3.5,-65.9 L3.5,-65.9 L4.9,-52.2 L11.4,-51.2 L17.0,-63.7 L23.7,-61.5 L20.8,-48.1 L26.7,-45.1 L35.8,-55.3 L41.5,-51.2 L34.7,-39.3 L39.3,-34.7 L51.2,-41.5 L55.3,-35.8 L45.1,-26.7 L48.1,-20.8 L61.5,-23.7 L63.7,-17.0 L51.2,-11.4Z M9.6,0 A9.6,9.6 0 1 0 -9.6,0 A9.6,9.6 0 1 0 9.6,0Z M16.7,6.6 L43.6,6.6 A44.1,44.1 0 0 1 27.5,34.4 L14.0,11.2 A18.0,18.0 0 0 0 16.7,6.6Z M2.6,17.8 L16.0,41.0 A44.1,44.1 0 0 1 -16.0,41.0 L-2.6,17.8 A18.0,18.0 0 0 0 2.6,17.8Z M-14.0,11.2 L-27.5,34.4 A44.1,44.1 0 0 1 -43.6,6.6 L-16.7,6.6 A18.0,18.0 0 0 0 -14.0,11.2Z M-16.7,-6.6 L-43.6,-6.6 A44.1,44.1 0 0 1 -27.5,-34.4 L-14.0,-11.2 A18.0,18.0 0 0 0 -16.7,-6.6Z M-2.6,-17.8 L-16.0,-41.0 A44.1,44.1 0 0 1 16.0,-41.0 L2.6,-17.8 A18.0,18.0 0 0 0 -2.6,-17.8Z M14.0,-11.2 L27.5,-34.4 A44.1,44.1 0 0 1 43.6,-6.6 L16.7,-6.6 A18.0,18.0 0 0 0 14.0,-11.2Z"/></g><g id="cog-44-6"><circle r="138" fill="none"/><path fill-rule="evenodd" d="M124.3,-5.3 L137.9,-3.3 L137.9,3.3 L124.3,5.3 L123.8,12.4 L137.0,16.3 L136.0,22.9 L122.3,22.9 L120.8,29.9 L133.3,35.6 L131.4,42.0 L117.8,40.1 L115.3,46.8 L126.8,54.2 L124.1,60.3 L110.9,56.5 L107.5,62.7 L117.8,71.7 L114.2,77.4 L101.7,71.7 L97.5,77.4 L106.4,87.8 L102.0,92.8 L90.5,85.4 L85.4,90.5 L92.8,102.0 L87.8,106.4 L77.4,97.5 L71.7,101.7 L77.4,114.2 L71.7,117.8 L62.7,107.5 L56.5,110.9 L60.3,124.1 L54.2,126.8 L46.8,115.3 L40.1,117.8 L42.0,131.4 L35.6,133.3 L29.9,120.8 L22.9,122.3 L22.9,136.0 L16.3,137.0 L12.4,123.8 L5.3,124.3 L3.3,137.9 L-3.3,137.9 L-5.3,124.3 L-12.4,123.8 L-16.3,137.0 L-22.9,136.0 L-22.9,122.3 L-29.9,120.8 L-35.6,133.3 L-42.0,131.4 L-40.1,117.8 L-46.8,115.3 L-54.2,126.8 L-60.3,124.1 L-56.5,110.9 L-62.7,107.5 L-71.7,117.8 L-77.4,114.2 L-71.7,101.7 L-77.4,97.5 L-87.8,106.4 L-92.8,102.0 L-85.4,90.5 L-90.5,85.4 L-102.0,92.8 L-106.4,87.8 L-97.5,77.4 L-101.7,71.7 L-114.2,77.4 L-117.8,71.7 L-107.5,62.7 L-110.9,56.5 L-124.1,60.3 L-126.8,54.2 L-115.3,46.8 L-117.8,40.1 L-131.4,42.0 L-133.3,35.6 L-120.8,29.9 L-122.3,22.9 L-136.0,22.9 L-137.0,16.3 L-123.8,12.4 L-124.3,5.3 L-137.9,3.3 L-137.9,-3.3 L-124.3,-5.3 L-123.8,-12.4 L-137.0,-16.3 L-136.0,-22.9 L-122.3,-22.9 L-120.8,-29.9 L-133.3,-35.6 L-131.4,-42.0 L-117.8,-40.1 L-115.3,-46.8 L-126.8,-54.2 L-124.1,-60.3 L-110.9,-56.5 L-107.5,-62.7 L-117.8,-71.7 L-114.2,-77.4 L-101.7,-71.7 L-97.5,-77.4 L-106.4,-87.8 L-102.0,-92.8 L-90.5,-85.4 L-85.4,-90.5 L-92.8,-102.0 L-87.8,-106.4 L-77.4,-97.5 L-71.7,-101.7 L-77.4,-114.2 L-71.7,-117.8 L-62.7,-107.5 L-56.5,-110.9 L-60.3,-124.1 L-54.2,-126.8 L-46.8,-115.3 L-40.1,-117.8 L-42.0,-131.4 L-35.6,-133.3 L-29.9,-120.8 L-22.9,-122.3 L-22.9,-136.0 L-16.3,-137.0 L-12.4,-123.8 L-5.3,-124.3 L-3.3,-137.9 L3.3,-137.9 L5.3,-124.3 L12.4,-123.8 L16.3,-137.0 L22.9,-136.0 L22.9,-122.3 L29.9,-120.8 L35.6,-133.3 L42.0,-131.4 L40.1,-117.8 L46.8,-115.3 L54.2,-126.8 L60.3,-124.1 L56.5,-110.9 L62.7,-107.5 L71.7,-117.8 L77.4,-114.2 L71.7,-101.7 L77.4,-97.5 L87.8,-106.4 L92.8,-102.0 L85.4,-90.5 L90.5,-85.4 L102.0,-92.8 L106.4,-87.8 L97.5,-77.4 L101.7,-71.7 L114.2,-77.4 L117.8,-71.7 L107.5,-62.7 L110.9,-56.5 L124.1,-60.3 L126.8,-54.2 L115.3,-46.8 L117.8,-40.1 L131.4,-42.0 L133.3,-35.6 L120.8,-29.9 L122.3,-22.9 L136.0,-22.9 L137.0,-16.3 L123.8,-12.4Z M21.1,0 A21.1,21.1 0 1 0 -21.1,0 A21.1,21.1 0 1 0 21.1,0Z M36.8,14.5 L105.0,14.5 A106.0,106.0 0 0 1 65.0,83.6 L31.0,24.6 A39.6,39.6 0 0 0 36.8,14.5Z M5.8,39.1 L39.9,98.2 A106.0,106.0 0 0 1 -39.9,98.2 L-5.8,39.1 A39.6,39.6 0 0 0 5.8,39.1Z M-31.0,24.6 L-65.0,83.6 A106.0,106.0 0 0 1 -105.0,14.5 L-36.8,14.5 A39.6,39.6 0 0 0 -31.0,24.6Z M-36.8,-14.5 L-105.0,-14.5 A106.0,106.0 0 0 1 -65.0,-83.6 L-31.0,-24.6 A39.6,39.6 0 0 0 -36.8,-14.5Z M-5.8,-39.1 L-39.9,-98.2 A106.0,106.0 0 0 1 39.9,-98.2 L5.8,-39.1 A39.6,39.6 0 0 0 -5.8,-39.1Z M31.0,-24.6 L65.0,-83.6 A106.0,106.0 0 0 1 105.0,-14.5 L36.8,-14.5 A39.6,39.6 0 0 0 31.0,-24.6Z"/></g></defs>
-<g transform="translate(560.0 150.0)"><g class="cog cw" style="animation-duration:24.00s"><use href="#cog-36-6" transform="rotate(0.00)"/></g></g>
-<g transform="translate(706.8 81.5)"><g class="cog ccw" style="animation-duration:12.00s"><use href="#cog-18-0" transform="rotate(155.00)"/></g></g>
-<g transform="translate(830.9 126.7)"><g class="cog cw" style="animation-duration:17.33s"><use href="#cog-26-5" transform="rotate(196.54)"/></g></g>
-<g transform="translate(922.8 49.5)"><g class="cog ccw" style="animation-duration:9.33s"><use href="#cog-14-0" transform="rotate(150.71)"/></g></g>
-<g transform="translate(391.9 195.0)"><g class="cog ccw" style="animation-duration:14.67s"><use href="#cog-22-5" transform="rotate(345.00)"/></g></g>
-<g transform="translate(1052.8 72.5)"><g class="cog cw" style="animation-duration:20.00s"><use href="#cog-30-6" transform="rotate(190.33)"/></g></g>
-<g transform="translate(337.9 101.5)"><g class="cog cw" style="animation-duration:9.33s"><use href="#cog-14-0" transform="rotate(62.14)"/></g></g>
-<g transform="translate(212.4 90.5)"><g class="cog ccw" style="animation-duration:18.67s"><use href="#cog-28-6" transform="rotate(8.57)"/></g></g>
-<g transform="translate(152.4 194.4)"><g class="cog cw" style="animation-duration:8.00s"><use href="#cog-12-0" transform="rotate(305.00)"/></g></g>
-<g transform="translate(102.1 -2.0)"><g class="cog cw" style="animation-duration:13.33s"><use href="#cog-20-5" transform="rotate(39.00)"/></g></g>
-<g transform="translate(983.8 192.0)"><g class="cog ccw" style="animation-duration:10.67s"><use href="#cog-16-0" transform="rotate(291.88)"/></g></g>
-<g transform="translate(58.3 90.1)"><g class="cog ccw" style="animation-duration:9.33s"><use href="#cog-14-0" transform="rotate(288.92)"/></g></g>
-<g transform="translate(-64.7 117.6)"><g class="cog cw" style="animation-duration:18.67s"><use href="#cog-28-6" transform="rotate(344.50)"/></g></g>
-<g transform="translate(-189.6 133.7)"><g class="cog ccw" style="animation-duration:9.33s"><use href="#cog-14-0" transform="rotate(356.03)"/></g></g>
-<g transform="translate(-399.5 140.2)"><g class="cog cw" style="animation-duration:37.33s"><use href="#cog-56-8" transform="rotate(355.58)"/></g></g>
-<g transform="translate(-509.0 -32.0)"><g class="cog ccw" style="animation-duration:8.00s"><use href="#cog-12-0" transform="rotate(61.63)"/></g></g>
-<g transform="translate(-609.4 133.0)"><g class="cog ccw" style="animation-duration:9.33s"><use href="#cog-14-0" transform="rotate(14.63)"/></g></g>
-<g transform="translate(-639.7 198.3)"><g class="cog cw" style="animation-duration:6.67s"><use href="#cog-10-0" transform="rotate(309.27)"/></g></g>
-<g transform="translate(-804.3 54.6)"><g class="cog cw" style="animation-duration:37.33s"><use href="#cog-56-8" transform="rotate(20.50)"/></g></g>
-<g transform="translate(-812.8 258.5)"><g class="cog ccw" style="animation-duration:8.00s"><use href="#cog-12-0" transform="rotate(262.99)"/></g></g>
-<g transform="translate(-1055.3 76.2)"><g class="cog ccw" style="animation-duration:18.67s"><use href="#cog-28-6" transform="rotate(349.30)"/></g></g>
-<g transform="translate(-1082.9 186.8)"><g class="cog cw" style="animation-duration:6.67s"><use href="#cog-10-0" transform="rotate(299.15)"/></g></g>
-<g transform="translate(-1307.3 80.8)"><g class="cog cw" style="animation-duration:37.33s"><use href="#cog-56-8" transform="rotate(0.54)"/></g></g>
-<g transform="translate(-1415.6 239.4)"><g class="cog ccw" style="animation-duration:5.33s"><use href="#cog-8-0" transform="rotate(293.47)"/></g></g>
-<g transform="translate(-1499.0 92.1)"><g class="cog ccw" style="animation-duration:5.33s"><use href="#cog-8-0" transform="rotate(351.83)"/></g></g>
-<g transform="translate(-1527.6 39.3)"><g class="cog cw" style="animation-duration:8.00s"><use href="#cog-12-0" transform="rotate(62.98)"/></g></g>
-<g transform="translate(-1548.6 152.3)"><g class="cog cw" style="animation-duration:12.00s"><use href="#cog-18-5" transform="rotate(300.69)"/></g></g>
-<g transform="translate(1159.8 139.0)"><g class="cog ccw" style="animation-duration:8.00s"><use href="#cog-12-0" transform="rotate(220.79)"/></g></g>
-<g transform="translate(1185.9 206.1)"><g class="cog cw" style="animation-duration:8.00s"><use href="#cog-12-0" transform="rotate(261.69)"/></g></g>
-<g transform="translate(1250.0 106.2)"><g class="cog cw" style="animation-duration:13.33s"><use href="#cog-20-6" transform="rotate(168.48)"/></g></g>
-<g transform="translate(1287.8 181.2)"><g class="cog ccw" style="animation-duration:5.33s"><use href="#cog-8-0" transform="rotate(227.56)"/></g></g>
-<g transform="translate(1344.5 122.6)"><g class="cog ccw" style="animation-duration:8.00s"><use href="#cog-12-0" transform="rotate(180.52)"/></g></g>
-<g transform="translate(1380.1 170.9)"><g class="cog cw" style="animation-duration:5.33s"><use href="#cog-8-0" transform="rotate(245.76)"/></g></g>
-<g transform="translate(1479.8 23.0)"><g class="cog cw" style="animation-duration:29.33s"><use href="#cog-44-6" transform="rotate(145.84)"/></g></g>
-<g transform="translate(1575.0 175.8)"><g class="cog ccw" style="animation-duration:10.67s"><use href="#cog-16-0" transform="rotate(233.01)"/></g></g>
-<g transform="translate(1620.0 91.4)"><g class="cog ccw" style="animation-duration:5.33s"><use href="#cog-8-0" transform="rotate(199.45)"/></g></g>
-<g transform="translate(1811.8 82.1)"><g class="cog cw" style="animation-duration:37.33s"><use href="#cog-56-8" transform="rotate(177.26)"/></g></g>
-<g transform="translate(1717.3 256.1)"><g class="cog ccw" style="animation-duration:6.67s"><use href="#cog-10-0" transform="rotate(311.49)"/></g></g>
-<g transform="translate(2003.4 70.7)"><g class="cog ccw" style="animation-duration:5.33s"><use href="#cog-8-0" transform="rotate(194.53)"/></g></g>
-<g transform="translate(2087.4 70.9)"><g class="cog cw" style="animation-duration:13.33s"><use href="#cog-20-6" transform="rotate(183.38)"/></g></g>
-<g transform="translate(2314.8 87.5)"><g class="cog ccw" style="animation-duration:37.33s"><use href="#cog-56-8" transform="rotate(181.24)"/></g></g>
-<g transform="translate(2208.7 254.7)"><g class="cog cw" style="animation-duration:6.67s"><use href="#cog-10-0" transform="rotate(314.90)"/></g></g>
-<g transform="translate(2534.0 122.7)"><g class="cog cw" style="animation-duration:12.00s"><use href="#cog-18-5" transform="rotate(183.73)"/></g></g>
-<g transform="translate(2530.9 44.8)"><g class="cog ccw" style="animation-duration:5.33s"><use href="#cog-8-0" transform="rotate(74.11)"/></g></g>
-<g transform="translate(2629.6 132.0)"><g class="cog ccw" style="animation-duration:9.33s"><use href="#cog-14-0" transform="rotate(175.04)"/></g></g>
-</svg>
-<img alt="Paul Slater" class="hero-avatar hero-cutout" fetchpriority="high" src="assets/images/paul-colour.webp"/>
-<div class="hero-text">
-<h1>
-       Paul Slater
-      </h1>
-<h2>
-       Visual storyteller
-      </h2>
-</div>
-</div>
-<div class="standfirst hero-strap hero-ticker">
-<span class="visually-hidden">Turning complex ideas into engaging digital experiences</span>
-<div class="ticker-window" aria-hidden="true">
-<div class="thought-line ticker-track"><span id="thoughts"></span><span class="cursor"></span></div>
-</div>
-</div>
-<p class="standfirst standfirst-bold">
-       I’m Paul, a visual storyteller who turns complicated stories into something people can see, explore and understand, from newspaper front pages to live interactive graphics and 3D modelling. Each chapter below describes a way I like to work, with a project that shows it in action.
-      </p>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="home" href="index.html">Paul Slater</a>
+    <ul>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="studio"><a href="studio.html">Studio</a></li>
+    </ul>
+  </nav>
 </header>
+
 <main id="main" tabindex="-1">
-<section class="latest-work" aria-labelledby="latest-title">
-<div class="story-content">
-<p class="story-label">
-          LATEST WORK
-         </p>
-<h3 id="latest-title">
-          Election night, live
-         </h3>
-</div>
-<div class="story-wide"><div class="project-media media-cta">
-<a href="portfolio.html#digital" tabindex="-1" aria-hidden="true"><img alt="The NZ Herald live election results: electorate map and 3D seating plan of Parliament" class="media-framed" src="assets/images/election-live-results.jpg" width="2000" height="758" fetchpriority="high"/></a>
-<a class="story-showcase-open" href="portfolio.html#digital">See the election work<svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-</div></div>
-<div class="story-content">
-<p class="body-copy">
-          For the NZ Herald’s 2026 election coverage I rethought many of the graphics readers rely on, led by a live electorate map and a 3D seating plan of Parliament that I designed and rendered in Blender. Fed by live Electoral Commission data, they carried an unprecedented election night, with huge reader engagement.
-         </p>
-</div>
-</section>
-<section class="chapters">
-<section class="accordion">
-<div class="accordion-grid">
-<button aria-labelledby="ch1-title" aria-controls="ch1-panel" class="accordion-toggle story-trigger" aria-expanded="false">
-<svg aria-hidden="true" class="accordion-icon" viewbox="0 0 126.29 121.53" xmlns="http://www.w3.org/2000/svg">
-<path d="M106.43,46.5h-23.91c-2.42,0-4.38-1.96-4.38-4.38v-23.91c0-7.88-6.05-14.68-13.92-15.02-8.35-.37-15.24,6.29-15.24,14.57v24.37c0,2.42-1.96,4.38-4.38,4.38h-23.91c-7.88,0-14.68,6.05-15.02,13.92-.37,8.35,6.29,15.24,14.57,15.24h24.37c2.42,0,4.38,1.96,4.38,4.38v23.91c0,7.88,6.05,14.68,13.92,15.02,8.35.37,15.24-6.29,15.24-14.57v-24.37c0-2.42,1.96-4.38,4.38-4.38h24.37c8.27,0,14.93-6.89,14.57-15.24-.35-7.87-7.15-13.92-15.02-13.92Z" fill="currentColor">
-</path>
-</svg>
-</button>
-<div class="accordion-main">
-<h2 class="accordion-title story-trigger" id="ch1-title" style="cursor:pointer;">
-        See it before you build it
-       </h2>
-<div class="accordion-content" id="ch1-panel">
-<div class="accordion-rule">
-</div>
-<p class="body-copy">
-         Every project starts with understanding the problem: the audience, the information and the constraints. Then I make ideas visible early, whether it’s a sketch, a rough prototype, a quick animation or a simple storyboard. I’ve learned that once an idea exists in front of people, they ask better questions, spot problems sooner and often take it somewhere better.
-         <br/>
-<br/>
-         Whether I’m designing an interactive, writing code, creating motion graphics or painting on canvas, prototyping is how I test my thinking. It means the team builds the right thing, not just the first thing.
-        </p>
-</div>
-<div class="story-panel">
-<div class="story-content">
-<p class="story-label">
-          FOR EXAMPLE...
-         </p>
-<h3>
-          Building a city to understand it
-         </h3>
-<div class="story-stage story-stage--column">
-<div class="story-scene" id="auckland-scene">
-</div>
-<div class="scene-hint" id="scene-hint" aria-hidden="true">
-<svg viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 5 12l4 6"></path><path d="m15 6 4 6-4 6"></path></svg>
-<span>Drag to explore</span>
-</div>
-</div>
-<p>
-          I didn't set out to build a 3D model of Auckland because anyone asked me to. It started with a simple question. Could a city become a more engaging way to tell stories?
-         </p>
-<p>
-          Rather than relying on static maps or screenshots, I wanted to create something people could explore. So I began modelling parts of Auckland in Blender, learning as I went, testing ideas, making mistakes and gradually building a tool that could support everything from news stories to interactive explainers.
-         </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="accordion">
-<div class="accordion-grid">
-<button aria-labelledby="ch2-title" aria-controls="ch2-panel" class="accordion-toggle story-trigger" aria-expanded="false">
-<svg aria-hidden="true" class="accordion-icon" viewbox="0 0 126.29 121.53" xmlns="http://www.w3.org/2000/svg">
-<path d="M106.43,46.5h-23.91c-2.42,0-4.38-1.96-4.38-4.38v-23.91c0-7.88-6.05-14.68-13.92-15.02-8.35-.37-15.24,6.29-15.24,14.57v24.37c0,2.42-1.96,4.38-4.38,4.38h-23.91c-7.88,0-14.68,6.05-15.02,13.92-.37,8.35,6.29,15.24,14.57,15.24h24.37c2.42,0,4.38,1.96,4.38,4.38v23.91c0,7.88,6.05,14.68,13.92,15.02,8.35.37,15.24-6.29,15.24-14.57v-24.37c0-2.42,1.96-4.38,4.38-4.38h24.37c8.27,0,14.93-6.89,14.57-15.24-.35-7.87-7.15-13.92-15.02-13.92Z" fill="currentColor">
-</path>
-</svg>
-</button>
-<div class="accordion-main">
-<h2 class="accordion-title story-trigger" id="ch2-title" style="cursor:pointer;">
-        Finding better ways
-       </h2>
-<div class="accordion-content" id="ch2-panel">
-<div class="accordion-rule">
-</div>
-<p class="body-copy">
-         Some of the work I’m most proud of is almost invisible. It’s the workflow that saves time, the reusable tool that removes repetition or the small improvement that helps people do their best work.
- <br/>
-<br/>
-I’ve always enjoyed spotting unnecessary complexity and finding practical ways to simplify it. The best solutions rarely draw attention to themselves. They simply help people do their best work.
-        </p>
-</div>
-<div class="story-panel">
-<div class="story-content">
-<p class="story-label">
-          FOR EXAMPLE...
-         </p>
-<h3>
-          Building better interactive experiences
-         </h3>
-</div>
-<div class="story-showcase-wide">
-<div class="story-showcase" id="shorthandShowcase">
-<picture>
-<source media="(max-width:700px)" srcset="assets/images/deep-trouble-cover-mobile.webp"/>
-<img loading="lazy" decoding="async" class="story-showcase-cover" src="assets/images/deep-trouble-cover.jpg" alt="Deep Trouble — an immersive feature on how climate change has reached the world's end"/>
-</picture>
-<div class="story-showcase-fade" aria-hidden="true"></div>
-<a class="story-showcase-open" href="assets/images/shorthand-showcase.html" target="_blank" rel="noopener noreferrer">Read the full story<svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-</div>
-</div>
-<div class="story-content">
 
-<p>
-I've become increasingly interested in designing tools and experiences that solve real newsroom problems. Rather than simply creating graphics, I enjoy creating interactive products that make information easier to explore, understand and engage with.
-</p>
-<p>
-An important part of that journey was embracing platforms such as <em>Shorthand</em> during the early growth of digital storytelling. Over several years I designed and produced hundreds of immersive long-form stories, combining layout, motion, photography, video and animation to create engaging editorial experiences. While working within the constraints of a publishing platform, I was constantly exploring new ways to present complex stories in a way that felt intuitive, accessible and compelling.
-</p>
-<p>
-Alongside projects such as the Chart Generator and Image Compositor, this work reflects a shift in my career from creating individual graphics to designing reusable systems and digital experiences. It also reinforced a philosophy that continues to shape my work today: the technology is simply the tool. The goal is always to create clearer, more engaging ways for audiences to discover, understand and interact with a story.
-</p>
-<img loading="lazy" decoding="async" alt="The Chart Generator turning spreadsheet data into a branded, publication-ready graphic" class="story-image" src="assets/images/Chart-Gen.png"/>
+  <!-- Hero -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="name">Paul Slater</p>
+    <h1 id="hero-title">Visual<br>storyteller</h1>
+    <p class="intro">I turn complicated stories into something people can see, explore and understand, from newspaper front pages to live interactive graphics and 3D modelling.</p>
+    <p class="hero-link"><a href="portfolio.html">See my work<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    <a class="down" href="#about" aria-label="Scroll to About me">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </a>
+  </section>
 
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="accordion">
-<div class="accordion-grid">
-<button aria-labelledby="ch3-title" aria-controls="ch3-panel" class="accordion-toggle story-trigger" aria-expanded="false">
-<svg aria-hidden="true" class="accordion-icon" viewbox="0 0 126.29 121.53" xmlns="http://www.w3.org/2000/svg">
-<path d="M106.43,46.5h-23.91c-2.42,0-4.38-1.96-4.38-4.38v-23.91c0-7.88-6.05-14.68-13.92-15.02-8.35-.37-15.24,6.29-15.24,14.57v24.37c0,2.42-1.96,4.38-4.38,4.38h-23.91c-7.88,0-14.68,6.05-15.02,13.92-.37,8.35,6.29,15.24,14.57,15.24h24.37c2.42,0,4.38,1.96,4.38,4.38v23.91c0,7.88,6.05,14.68,13.92,15.02,8.35.37,15.24-6.29,15.24-14.57v-24.37c0-2.42,1.96-4.38,4.38-4.38h24.37c8.27,0,14.93-6.89,14.57-15.24-.35-7.87-7.15-13.92-15.02-13.92Z" fill="currentColor">
-</path>
-</svg>
-</button>
-<div class="accordion-main">
-<h2 class="accordion-title story-trigger" id="ch3-title" style="cursor:pointer;">
-        Curiosity has shaped my career
-       </h2>
-<div class="accordion-content" id="ch3-panel">
-<div class="accordion-rule">
-</div>
-<p class="body-copy">
-         I’ve never followed a carefully planned career path. Curiosity has shaped my career, taking me to work in three countries while leading me towards new ways to tell stories, solve problems and connect with audiences.
-<br/>
-<br/>
-What began with illustration and graphic design gradually expanded into newspapers, motion graphics, data visualisation, interaction design and code. Each new skill became another tool, not a replacement for the last.
-<br/>
-<br/>
-I’m still just as curious today. New technology doesn’t feel like a threat, it feels like another opportunity to learn.
-        </p>
-</div>
-<div class="story-panel">
-<div class="story-content">
-<p class="story-label">
-          FOR EXAMPLE...
-         </p>
-<h3>
-          The world’s biggest newspaper
-         </h3>
-<img alt="Two IFC in Hong Kong wrapped from top to bottom in a giant reproduction of the Financial Times front page" class="story-image" src="assets/images/ft-two-ifc.webp" loading="lazy"/>
-<p>
-          When the <em>Financial Times</em> launched its new Hong Kong headquarters at Two IFC, it announced its arrival in spectacular fashion, wrapping almost the entire building in a giant reproduction of the newspaper.
-         </p>
-<p>
-          Working as Design Editor for the FT’s Asia bureau, I was involved in the project alongside the external agency team and supplied the artwork that was used to create the building wrap. It was a remarkable piece of production, taking the familiar visual language of the newspaper and scaling it up to cover almost 20,000 square metres of one of Hong Kong’s most recognisable buildings.
-         </p>
-<p>
-          At the time, the installation was recognised as the world’s largest advertisement on a building.
-         </p>
-<p>
-          It was also a memorable example of the kind of project I have always enjoyed: taking an idea beyond the expected, working with people from different disciplines and figuring out how to make something ambitious actually happen.
-         </p>
-<h3 class="story-next">
-          Connecting the dots
-         </h3>
+  <!-- About me -->
+  <section class="band band--white" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">About me</h2>
+      <div class="about">
+        <img src="assets/images/paul-portrait.jpg" alt="Paul Slater" width="680" height="1046">
+        <div>
+          <p class="lead">A mind that rarely switches off</p>
+          <p>I trained in Design and Technical Illustration with a head full of ideas and no intention of sitting still. The tools have changed beyond recognition since then, but the curiosity that got me started hasn’t gone anywhere.</p>
+          <p>That curiosity has taken me from London to Hong Kong, Italy and New Zealand, and from drawing infographics by hand to building live election graphics, 3D cities and interactive tools. Along the way I’ve designed for the <em>Financial Times</em>, led editorial design at NZME, and worked alongside journalists, developers and product teams to turn complicated stories into something people can see, explore and understand.</p>
+          <p>Away from the screen, I’m a dad of three, usually accompanied by Cooper, our pug, who has a rather inflated opinion of his own importance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<p>
-          Looking back, my career isn't a straight line. It's a series of moments where curiosity pulled me in a new direction. Illustration led to editorial design, editorial design opened the door to digital storytelling, and from there came motion graphics, data visualisation, coding and 3D.
-         </p>
-<p>
-          Each new skill has expanded my creative toolkit rather than replacing what came before. The more I learn, the more connections I see between disciplines, and the more possibilities I discover for telling stories in engaging ways.
-         </p>
-</div>
-<div class="work-caption story-caption story-caption-above">
-<p class="work-tag">Editorial illustration</p>
-<h3 class="work-title">Ideas on deadline</h3>
-<p class="work-context">Illustration was my first love, and editorial work taught me to do it at speed. Whether it’s a single news story or a running series, the brief is usually the same: a tight deadline and a story that needs to stand out. That means looking past the obvious to find the one idea that stops readers in their tracks and sells the story, then bringing it to life in hours rather than weeks.</p>
-</div>
-<div class="story-wide"><div class="story-slideshow">
-<iframe loading="lazy" scrolling="no" src="assets/images/slideshow-illustrations.html?v=3" title="Editorial illustration: a slideshow of 38 illustrations">
-</iframe>
-</div></div>
-</div>
-</div>
-</div>
-</section>
-<section class="accordion">
-<div class="accordion-grid">
-<button aria-labelledby="ch4-title" aria-controls="ch4-panel" class="accordion-toggle story-trigger" aria-expanded="false">
-<svg aria-hidden="true" class="accordion-icon" viewbox="0 0 126.29 121.53" xmlns="http://www.w3.org/2000/svg">
-<path d="M106.43,46.5h-23.91c-2.42,0-4.38-1.96-4.38-4.38v-23.91c0-7.88-6.05-14.68-13.92-15.02-8.35-.37-15.24,6.29-15.24,14.57v24.37c0,2.42-1.96,4.38-4.38,4.38h-23.91c-7.88,0-14.68,6.05-15.02,13.92-.37,8.35,6.29,15.24,14.57,15.24h24.37c2.42,0,4.38,1.96,4.38,4.38v23.91c0,7.88,6.05,14.68,13.92,15.02,8.35.37,15.24-6.29,15.24-14.57v-24.37c0-2.42,1.96-4.38,4.38-4.38h24.37c8.27,0,14.93-6.89,14.57-15.24-.35-7.87-7.15-13.92-15.02-13.92Z" fill="currentColor">
-</path>
-</svg>
-</button>
-<div class="accordion-main">
-<h2 class="accordion-title story-trigger" id="ch4-title" style="cursor:pointer;">
-        Design with purpose
-       </h2>
-<div class="accordion-content" id="ch4-panel">
-<div class="accordion-rule">
-</div>
-<p class="body-copy">
-         For me, great design should do more than look good. It should surprise people, spark curiosity and make them want to explore a little further. When design captures someone’s attention, stories become easier to understand, ideas become more memorable and audiences connect more deeply with the people behind them.
-<br/>
-<br/>
-Whether I’m creating an interactive graphic, designing a digital experience or illustrating a complex idea, the goal is always the same: to help stories connect with people. Sometimes that means creating something bold and unexpected. Sometimes it means quietly removing distractions so the story can take centre stage. Either way, every design decision should have a purpose.
-        </p>
-</div>
-<div class="story-panel">
-<div class="story-content">
-<p class="story-label">
-          FOR EXAMPLE...
-         </p>
-<h3>
-          Whenua: Our Land, Our History
-         </h3>
-</div>
-<div class="story-wide"><div class="project-media media-cta">
-<a href="https://www.nzherald.co.nz/hawkes-bay-today/news/whenua-interactive-the-history-of-how-new-zealand-land-moved-out-of-maori-ownership-use-our-map-to-search-your-area/AK3CEOK5QVGYLE6MO5UGI4H5ZA/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" alt="" src="assets/images/whenua-teaser.webp"/></a>
-<a class="story-showcase-open" href="https://www.nzherald.co.nz/hawkes-bay-today/news/whenua-interactive-the-history-of-how-new-zealand-land-moved-out-of-maori-ownership-use-our-map-to-search-your-area/AK3CEOK5QVGYLE6MO5UGI4H5ZA/" target="_blank" rel="noopener noreferrer">View the project<svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-</div></div>
-<div class="story-content">
-<p>
-          Some projects ask you to create something beautiful. Others ask you to create something meaningful.
-</p>
-<p>
-Whenua: Our Land, Our History is one of the most important projects I've had the privilege to work on. As design lead, I worked closely with our editor and developer to create a visual language that could communicate a complex and often challenging part of New Zealand's history in a way that was accessible, respectful and engaging.
-</p>
-<p>
-Although I didn't build the interactive itself, I was responsible for shaping the overall design system that brought the project together across digital, video, social media and print. Every visual decision was made with a single purpose: to support the journalism and help readers explore the story with clarity and confidence.
-</p>
-<p>
-Since its publication, Whenua has become far more than a news project. It is now widely used throughout New Zealand as a teaching resource and a trusted point of reference, helping people better understand the history of how land passed from Māori ownership into Pākehā ownership. Seeing journalism continue to educate long after publication is one of the most rewarding outcomes a designer can hope for.
-         </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="accordion">
-<div class="accordion-grid">
-<button aria-labelledby="ch5-title" aria-controls="ch5-panel" class="accordion-toggle story-trigger" aria-expanded="false">
-<svg aria-hidden="true" class="accordion-icon" viewbox="0 0 126.29 121.53" xmlns="http://www.w3.org/2000/svg">
-<path d="M106.43,46.5h-23.91c-2.42,0-4.38-1.96-4.38-4.38v-23.91c0-7.88-6.05-14.68-13.92-15.02-8.35-.37-15.24,6.29-15.24,14.57v24.37c0,2.42-1.96,4.38-4.38,4.38h-23.91c-7.88,0-14.68,6.05-15.02,13.92-.37,8.35,6.29,15.24,14.57,15.24h24.37c2.42,0,4.38,1.96,4.38,4.38v23.91c0,7.88,6.05,14.68,13.92,15.02,8.35.37,15.24-6.29,15.24-14.57v-24.37c0-2.42,1.96-4.38,4.38-4.38h24.37c8.27,0,14.93-6.89,14.57-15.24-.35-7.87-7.15-13.92-15.02-13.92Z" fill="currentColor">
-</path>
-</svg>
-</button>
-<div class="accordion-main">
-<h2 class="accordion-title story-trigger" id="ch5-title" style="cursor:pointer;">
-       Turning ideas into experiences
-       </h2>
-<div class="accordion-content" id="ch5-panel">
-<div class="accordion-rule">
-</div>
-<p class="body-copy">
-         The projects I’m most proud of don’t begin with technology. They begin with a question: how can this story be more engaging, more understandable or more memorable?
-<br/>
-<br/>
-For many years, print was my canvas. Today it might be an interactive graphic, data visualisation, motion, illustration or code. The medium has changed, but the goal remains the same: to create experiences that invite people to explore, understand and connect with the story.
-        </p>
-</div>
-<div class="story-panel">
-<div class="story-content">
-<p class="story-label">
-          FOR EXAMPLE...
-         </p>
-<h3>
-          Beyond the template
-         </h3>
-</div>
-<div class="story-wide"><div class="project-media media-cta">
-<a href="assets/work/minwage-interactive.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" alt="" class="media-framed" src="assets/work/minwage-screen.webp"/></a>
-<a class="story-showcase-open" href="assets/work/minwage-interactive.html" target="_blank" rel="noopener noreferrer">Try the interactive<svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-</div></div>
-<div class="story-content">
-<p>
-          Great storytelling isn't defined by the platform it's published on, but by how effectively it communicates an idea. Over the years I've explored a wide range of formats, from long-form scrollytelling and motion graphics to data-driven interactives, always looking for the best way to help audiences understand complex topics.
-         </p>
-<p>
-          The projects here demonstrate that evolution. Whether showing people whether the maths works on the minimum wage, or breaking down how a Shahed drone operates, the challenge was the same: take a complicated subject and present it in a way that is clear, engaging and visually memorable. Combining research, illustration, animation and interaction allows information to become more accessible without sacrificing accuracy.
-         </p>
-<p>
-          Increasingly, I build these experiences myself. Designing every interaction from the ground up gives me complete creative freedom and ensures the storytelling serves the content, rather than the limitations of the technology. The minimum wage calculator above is a concept I designed and built: tell it about your life, and it works out what's left at the end of the year. This website is another example. Rather than using a template like WordPress, I designed and built it from scratch, using AI as a coding partner, and I maintain and publish it myself through GitHub.
-         </p>
-<div class="story-widget">
-<iframe id="drone-widget" class="story-widget-frame" src="assets/images/drone-embed.html" title="Iran's Shahed-136 drone — interactive graphic" loading="lazy" scrolling="no"></iframe>
-</div>
-<script>
-// The drone widget broadcasts its own height; resize the iframe to fit.
-window.addEventListener("message", function (e) {
-  if (e.data && e.data.nzhEmbed === "drone-shahed136" && typeof e.data.height === "number" && e.data.height > 0) {
-    var f = document.getElementById("drone-widget");
-    if (f) f.style.height = e.data.height + "px";
-  }
-});
-</script>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="accordion">
-<div class="accordion-grid">
-<button aria-labelledby="ch6-title" aria-controls="ch6-panel" class="accordion-toggle story-trigger" aria-expanded="false">
-<svg aria-hidden="true" class="accordion-icon" viewbox="0 0 126.29 121.53" xmlns="http://www.w3.org/2000/svg">
-<path d="M106.43,46.5h-23.91c-2.42,0-4.38-1.96-4.38-4.38v-23.91c0-7.88-6.05-14.68-13.92-15.02-8.35-.37-15.24,6.29-15.24,14.57v24.37c0,2.42-1.96,4.38-4.38,4.38h-23.91c-7.88,0-14.68,6.05-15.02,13.92-.37,8.35,6.29,15.24,14.57,15.24h24.37c2.42,0,4.38,1.96,4.38,4.38v23.91c0,7.88,6.05,14.68,13.92,15.02,8.35.37,15.24-6.29,15.24-14.57v-24.37c0-2.42,1.96-4.38,4.38-4.38h24.37c8.27,0,14.93-6.89,14.57-15.24-.35-7.87-7.15-13.92-15.02-13.92Z" fill="currentColor">
-</path>
-</svg>
-</button>
-<div class="accordion-main">
-<h2 class="accordion-title story-trigger" id="ch6-title" style="cursor:pointer;">
-        I never stop learning
-       </h2>
-<div class="accordion-content" id="ch6-panel">
-<div class="accordion-rule">
-</div>
-<p class="body-copy">
-         I’ve never believed that learning stops once you’ve built a career. Every new skill brings a fresh perspective, challenges old habits and opens the door to new ideas.
-<br/>
-<br/>
-I enjoy the feeling of being a beginner again. Whether I’m learning JavaScript, experimenting with Blender, exploring AI or picking up a paintbrush, every new challenge teaches me something. Some of my most valuable lessons have come from the people I’ve worked alongside. It’s a reminder that good ideas can come from anywhere.
-        </p>
-</div>
-<div class="story-panel">
-<div class="story-content">
-<p class="story-label">
-          FOR EXAMPLE...
-         </p>
-<h3>
-          A journey that never really ended
-         </h3>
-<img loading="lazy" decoding="async" alt="Paul Slater" class="story-portrait" src="assets/images/paul-portrait.jpg"/>
-<p>
-          My career has been shaped as much by the places I've lived as the jobs I've held. It began in London, where I first discovered editorial design, before a year travelling through Italy opened my eyes to different cultures, art and ways of thinking. From there I spent several years in Hong Kong, working in one of the world's most dynamic publishing environments, before eventually making New Zealand home.
-         </p>
-<p>
-          Each move brought new challenges, new perspectives and lifelong friendships. It also reminded me that growth rarely comes from staying comfortable. Looking back, those experiences have influenced the way I approach every project with curiosity, adaptability and a willingness to keep learning.
-                  </p>
-<p>
-        Today, that journey continues in a different way. Whether I'm learning a new programming language, experimenting with 3D design, exploring AI or painting in my studio, I'm still driven by the same belief that every new skill expands the possibilities of what comes next.
-</p>
-<h3 class="story-next">
-          Building a city from open data
-         </h3>
-<p>
-          My latest experiment is a good example of learning by doing. Instead of modelling every building by hand, as I did with Auckland, I wanted to see whether a whole city could be built from open government data.
-         </p>
-</div>
-<div class="story-wide"><div class="story-stage">
-<div class="story-scene" id="wellington-scene">
-</div>
-<div class="scene-hint" id="wellington-hint" aria-hidden="true">
-<svg viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 5 12l4 6"></path><path d="m15 6 4 6-4 6"></path></svg>
-<span>Drag to explore</span>
-</div>
-</div></div>
-<div class="story-content">
-<p>
-          The model combines building and terrain data from Land Information New Zealand (LINZ) with LiDAR elevation surveys, with AI helping me work through the data processing and Blender bringing it all together. It’s still a work in progress, but it has already changed how I think about building cities for storytelling.
-         </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="accordion">
-<div class="accordion-grid">
-<button aria-labelledby="ch7-title" aria-controls="ch7-panel" class="accordion-toggle story-trigger" aria-expanded="false">
-<svg aria-hidden="true" class="accordion-icon" viewbox="0 0 126.29 121.53" xmlns="http://www.w3.org/2000/svg">
-<path d="M106.43,46.5h-23.91c-2.42,0-4.38-1.96-4.38-4.38v-23.91c0-7.88-6.05-14.68-13.92-15.02-8.35-.37-15.24,6.29-15.24,14.57v24.37c0,2.42-1.96,4.38-4.38,4.38h-23.91c-7.88,0-14.68,6.05-15.02,13.92-.37,8.35,6.29,15.24,14.57,15.24h24.37c2.42,0,4.38,1.96,4.38,4.38v23.91c0,7.88,6.05,14.68,13.92,15.02,8.35.37,15.24-6.29,15.24-14.57v-24.37c0-2.42,1.96-4.38,4.38-4.38h24.37c8.27,0,14.93-6.89,14.57-15.24-.35-7.87-7.15-13.92-15.02-13.92Z" fill="currentColor">
-</path>
-</svg>
-</button>
-<div class="accordion-main">
-<h2 class="accordion-title story-trigger" id="ch7-title" style="cursor:pointer;">
-        Beyond deadlines
-       </h2>
-<div class="accordion-content" id="ch7-panel">
-<div class="accordion-rule">
-</div>
-<p class="body-copy">
-         Not every story needs to move at the pace of a deadline. Painting gives me the time and space to slow down, reflect and explore ideas in a different way.
-<br/>
-<br/>
-Whether I’m working with oils, designing an interactive experience or building a digital tool, I’m still trying to create work that makes someone pause, think or feel something. The tools may change, but the motivation never does.
-        </p>
-</div>
-<div class="story-panel">
-<div class="story-content">
-<p class="story-label">
-          FOR EXAMPLE...
-         </p>
-<h3>
-          What resonates with me
-         </h3>
-<img loading="lazy" decoding="async" alt="A selection of paintings including It's a Wonderful Life, a bulldog portrait and David Bowie" class="story-image" src="assets/images/paintings.webp"/>
-<p>
-          The subjects I choose are rarely random. Sometimes it's a scene from a favourite film that has stayed with me for years. Sometimes it's a much-loved family pet whose personality deserves to be remembered. Other times it's someone like David Bowie, whose music and creativity have inspired me throughout my life.
-         </p>
-<p>
-          Each painting is an opportunity to slow down and really observe. Capturing expression, atmosphere and character requires patience, but it's a process I genuinely enjoy. Alongside personal projects, I also take on the occasional pet portrait commission, giving me another way to combine creativity with something that brings people real joy.
-         </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-</section>
-<section class="home-outro">
-<p class="body-copy">That’s the story so far. To see the work itself, from interactive graphics and 3D to print, illustration and painting, take a look through my portfolio.</p>
-<a class="project-button" href="portfolio.html">See my work<svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-</section>
+  <!-- How I work: 1 -->
+  <section class="band band--mist" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How I work</h2>
+      <p class="how-intro lead col">Five principles, each with a project that shows it in action</p>
+    </div>
+    <div class="wrap" style="margin-top:32px">
+      <h3><span class="num">1</span><span class="t">See it before you build it</span></h3>
+      <p class="principle col">I start by understanding the problem: the audience, the information and the constraints. Then I make ideas visible early, through sketches, prototypes and renders, so people can react to something real. The team ends up building the right thing, not just the first thing.</p>
+      <div class="figure figure--framed"><img src="assets/images/election-live-results.jpg" alt="The NZ Herald live election results: an electorate map beside a 3D seating plan of Parliament" width="2000" height="758" loading="lazy"></div>
+      <div class="example">
+        <p class="label">Example: Election night, live (NZ Herald, 2026)</p>
+        <dl>
+          <dt>What it is</dt><dd>The live electorate map and a 3D seating plan of Parliament, fed by Electoral Commission results on election night.</dd>
+          <dt>What I did</dt><dd>Rethought the graphics from previous elections, designing and rendering the 3D chamber in Blender. I took the designs through senior editors, the product team and data journalists, and worked with the product team on native app versions.</dd>
+          <dt>What it achieved</dt><dd>Huge reader engagement on an unprecedented election night.</dd>
+        </dl>
+        <a class="btn" href="portfolio.html#election">See the election work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="band band--white" aria-labelledby="h-purpose">
+    <div class="wrap">
+      <h3 id="h-purpose"><span class="num">2</span><span class="t">Design with purpose</span></h3>
+      <p class="principle col">Good design should do more than look good. Sometimes that means something bold and unexpected. Sometimes it means quietly getting out of the way so the story can take centre stage.</p>
+      <div class="figure"><img src="assets/images/whenua-teaser.webp" alt="Title artwork for Whenua: Your Land, Our History, showing an elder and a child walking towards a coastal landscape" width="2000" height="1125" loading="lazy"></div>
+      <div class="example">
+        <p class="label">Example: Whenua: Our Land, Our History (NZ Herald)</p>
+        <dl>
+          <dt>What it is</dt><dd>An interactive history of how land passed out of Māori ownership.</dd>
+          <dt>What I did</dt><dd>As design lead, created the visual language and design system across digital, video, social and print, working closely with the editor and developer.</dd>
+          <dt>What it achieved</dt><dd>It’s now widely used throughout New Zealand as a teaching resource and a trusted point of reference: journalism that keeps educating long after publication.</dd>
+        </dl>
+        <a class="btn" href="https://www.nzherald.co.nz/hawkes-bay-today/news/whenua-interactive-the-history-of-how-new-zealand-land-moved-out-of-maori-ownership-use-our-map-to-search-your-area/AK3CEOK5QVGYLE6MO5UGI4H5ZA/" target="_blank" rel="noopener noreferrer">View the project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="band band--slate-light" aria-labelledby="h-further">
+    <div class="wrap">
+      <h3 id="h-further"><span class="num">3</span><span class="t">Take the idea further</span></h3>
+      <p class="principle col">I enjoy projects that go beyond the expected, bringing together people from different disciplines to make something ambitious actually happen.</p>
+      <div class="figure figure--portrait"><img src="assets/images/ft-two-ifc.webp?v=2" alt="Two IFC in Hong Kong wrapped from top to bottom in a giant reproduction of the Financial Times front page" width="1197" height="2018" loading="lazy"></div>
+      <div class="example">
+          <p class="label">Example: The world’s biggest newspaper (Financial Times, Hong Kong)</p>
+          <dl>
+            <dt>What it is</dt><dd>The FT announced its new Hong Kong headquarters by wrapping the Two IFC tower in a giant reproduction of the newspaper.</dd>
+            <dt>What I did</dt><dd>As Design Editor, Asia, supplied the artwork and worked alongside the agency team.</dd>
+            <dt>What it achieved</dt><dd>Almost 20,000 square metres, and at the time recognised as the world’s largest advertisement on a building.</dd>
+          </dl>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="band band--white" aria-labelledby="h-learning">
+    <div class="wrap">
+      <h3 id="h-learning"><span class="num">4</span><span class="t">Keep learning, keep building</span></h3>
+      <p class="principle col">I enjoy being a beginner again. Code, 3D and AI have become part of my toolkit, not as replacements for craft, but as new ways to tell stories.</p>
+      <div class="figure figure--framed figure--col"><img src="assets/work/minwage-screen.webp" alt="The minimum wage calculator, with hours worked and the income left at the end of the year" width="1920" height="1080" loading="lazy"></div>
+      <div class="example">
+        <p class="label">Example: Can you live on the minimum wage? (concept)</p>
+        <dl>
+          <dt>What it is</dt><dd>An interactive calculator. Tell it about your life, and it works out what’s left at the end of the year.</dd>
+          <dt>What I did</dt><dd>Designed and built it myself.</dd>
+          <dt>What it achieved</dt><dd>A working prototype that takes an idea from concept to code.</dd>
+        </dl>
+        <a class="btn" href="assets/work/minwage-interactive.html" target="_blank" rel="noopener noreferrer">Try the calculator</a>
+      </div>
+      <div class="figure model3d" style="margin-top:56px"><iframe src="model.html?city=wellington" title="Explorable 3D model of central Wellington, built from open data" loading="lazy"></iframe></div>
+      <div class="example">
+        <p class="label">Example: Wellington from open data (work in progress)</p>
+        <dl>
+          <dt>What it is</dt><dd>A 3D model of central Wellington, built from LINZ building and terrain data and LiDAR surveys.</dd>
+          <dt>What I did</dt><dd>Processed the data with AI’s help and brought it together in Blender.</dd>
+          <dt>What it achieved</dt><dd>A faster way to build cities for storytelling, instead of modelling every building by hand.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="band band--mist" aria-labelledby="h-better">
+    <div class="wrap">
+      <h3 id="h-better"><span class="num">5</span><span class="t">Find a better way</span></h3>
+      <p class="principle col">Some of my best work is almost invisible: the tool that saves time, or the workflow that removes repetition so people can do their best work.</p>
+      <div class="figure figure--framed figure--col"><img src="assets/images/Chart-Gen.png" alt="The Chart Generator turning spreadsheet data into a branded, publication-ready graphic" width="1130" height="729" loading="lazy"></div>
+      <div class="example">
+        <p class="label">Example: The Chart Generator (NZME)</p>
+        <dl>
+          <dt>What it is</dt><dd>A newsroom tool that turns spreadsheet data into branded, publication-ready charts.</dd>
+          <dt>What I did</dt><dd>Designed the tool so journalists could create on-brand charts quickly, without specialist design skills.</dd>
+          <dt>What it achieved</dt><dd>Charts are now on-brand and consistent in style, saving a huge amount of production time.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="band band--deep" aria-labelledby="h-deadlines">
+    <div class="wrap split">
+      <img src="assets/images/paintings.webp" alt="A selection of paintings including It's a Wonderful Life, a bulldog portrait and David Bowie" width="1400" height="1858" loading="lazy">
+      <div class="col">
+        <h2 id="h-deadlines">Beyond deadlines</h2>
+        <p>Not every story needs to move at the pace of a deadline. Painting and drawing give me time to slow down, observe and capture character, and the occasional portrait commission brings people real joy.</p>
+        <a class="btn" href="studio.html">Visit the Studio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="band band--white" aria-labelledby="h-contact">
+    <div class="wrap col">
+      <h2 id="h-contact">Get in touch</h2>
+      <p>I’m looking for my next team: somewhere I can help people understand complicated stories through design, data and digital experiences.</p>
+      <div class="btn-row" style="margin-top:1.4rem">
+        <a class="btn" href="assets/Paul-Slater-CV.pdf" download="Paul-Slater-CV.pdf">Download CV (PDF)</a>
+        <a class="btn btn--ghost" href="contact.html">Contact</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/paul-slater-60a20854/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
 </main>
-</div>
-<script src="assets/script.js?v=20261109m">
-</script>
-<script src="assets/three.js?v=20261109m" type="module">
-</script>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <a class="foot-name" href="index.html">Paul Slater</a>
+      <p>Visual storyteller</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <ul>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="studio.html">Studio</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/paul-slater-60a20854/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/slatesart/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="assets/Paul-Slater-CV.pdf" download="Paul-Slater-CV.pdf">Download CV</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© 2026 Paul Slater</p>
+    <p>Designed and built by Paul Slater, with assistance from Claude Code</p>
+  </div>
+</footer>
 <!-- Cloudflare Web Analytics (free, no cookies). Dashboard: dash.cloudflare.com > Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "823ba0a74bb848538b2c510ffbc7a151"}'></script>
 </body>

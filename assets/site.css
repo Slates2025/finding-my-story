@@ -1,12 +1,12 @@
 /* ==========================================================
-   slatesdesign.com — redesign prototype
+   slatesdesign.com — site styles (redesign, December 2026)
    Every design decision lives in these variables: change a value
    here and it updates everywhere.
 ========================================================== */
 /* Rokkitt, self-hosted (Regular only, Latin incl. macrons). Licence: assets/fonts/Rokkitt-OFL.txt */
 @font-face{
     font-family:"Rokkitt";
-    src:url("../assets/fonts/rokkitt-regular.woff2") format("woff2");
+    src:url("fonts/rokkitt-regular.woff2") format("woff2");
     font-weight:400;
     font-style:normal;
     font-display:swap;
@@ -211,7 +211,7 @@ h3 .t{ color:var(--denim); }
 .figure--col{ max-width:var(--text-col); margin-left:auto; margin-right:auto; }
 
 /* Live 3D model (the same viewer the Portfolio uses) */
-.model3d{ aspect-ratio:16 / 9; background:#111 url('../assets/portfolio/thumbs/wellington.jpg') center / cover no-repeat; overflow:hidden; }
+.model3d{ aspect-ratio:16 / 9; background:#111 url('portfolio/thumbs/wellington.jpg') center / cover no-repeat; overflow:hidden; }
 .model3d iframe{ display:block; width:100%; height:100%; border:0; }
 
 /* A tall image above its text, narrower than the text column */

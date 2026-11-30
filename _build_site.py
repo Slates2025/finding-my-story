@@ -1,26 +1,68 @@
-# Builds the redesign prototype pages (Portfolio, CV, Contact, Studio) from the
-# current site's content, using the new styles in redesign.css.
-# Run from the site folder:  python3 redesign/build.py
-import os, re, html
+# Builds portfolio.html, cv.html, contact.html and studio.html (the homepage,
+# index.html, is hand-edited). Styles: assets/site.css.
+#
+#   python3 _build_site.py
+#
+# Content sources:
+#   Portfolio  - the `groups` list below (cards) and the slideshow sections
+#   CV         - site-src/cv-content.html (roles, "Moments that shaped me", skills)
+#   Contact    - in this file
+#   Studio     - generated first by the legacy scripts (_build_portfolio.py runs
+#                _build_studio.py, which reads assets/portfolio/studio.json and the
+#                PRICES / STEPS / QUOTES lists) into site-src/studio-generated.html;
+#                this script then wraps it in the new page design.
+import os, re, html, sys, subprocess
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-ROOT = '..'
-def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
+def read(p): return open(p, encoding='utf-8').read()
 
-CSSV = 'v=33'
+# 1. Regenerate the Studio gallery/content with the legacy scripts
+subprocess.run([sys.executable, '_build_portfolio.py'], check=True, stdout=subprocess.DEVNULL)
+
+SEO = {
+ 'Portfolio': ('Paul Slater | Portfolio', 'Election graphics, data interactives, interactive graphics, motion explainers and 3D, plus print design and editorial illustration, by Paul Slater.', 'portfolio.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
+ 'CV': ('Paul Slater | CV', 'Editorial design, creative leadership and digital storytelling, from the Financial Times in London and Hong Kong to NZME in Auckland.', 'cv.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
+ 'Contact': ('Paul Slater | Contact', 'Get in touch with Paul Slater, visual storyteller, about a project, a role or a portrait commission.', 'contact.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
+ 'Studio': ('Portrait Commissions for Pets &amp; People | Paul Slater', 'Hand-drawn and painted pet and people portraits in Auckland, from your favourite photo. Pencil, pastel, colour pencil and oils. Commissions from $350.', 'studio.html', 'share-studio.jpg', 'A pastel portrait of a British bulldog and a pencil portrait of Ray Charles by Paul Slater'),
+}
+ANALYTICS = """<!-- Cloudflare Web Analytics (free, no cookies). Dashboard: dash.cloudflare.com > Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "823ba0a74bb848538b2c510ffbc7a151"}'></script>
+"""
+def finish(page):
+    """Root-relative paths, analytics before </body>."""
+    page = page.replace('../assets/', 'assets/').replace('../model.html', 'model.html')
+    return page.replace('</body>', ANALYTICS + '</body>', 1)
+
+CSSV = 'v=1'   # bump when assets/site.css changes
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 
-def head(title, extra_css=''):
+def head(key, extra_css=''):
+    title, desc, url, img, alt = SEO[key]
     return '''<!DOCTYPE html>
 <html lang="en-NZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Paul Slater | %s (redesign prototype)</title>
-<link rel="preload" href="../assets/fonts/rokkitt-regular.woff2" as="font" type="font/woff2" crossorigin>
-%s<link rel="stylesheet" href="redesign.css?%s">
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s">
+<link rel="canonical" href="https://slatesdesign.com/%(url)s">
+<!-- Link preview (LinkedIn, Facebook, messages, email) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paul Slater">
+<meta property="og:url" content="https://slatesdesign.com/%(url)s">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:image" content="https://slatesdesign.com/assets/images/%(img)s">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%(alt)s">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/rokkitt-regular.woff2" as="font" type="font/woff2" crossorigin>
+%(extra)s<link rel="stylesheet" href="assets/site.css?%(v)s">
 </head>
-''' % (title, extra_css, CSSV)
+''' % dict(title=title, desc=desc, url=url, img=img, alt=alt, extra=extra_css, v=CSSV)
 
 def nav(current):
     items = [('Portfolio', 'portfolio.html'), ('About', 'index.html#about'), ('CV', 'cv.html'), ('Contact', 'contact.html')]
@@ -138,10 +180,10 @@ jump = '<ul class="jump">' + ''.join('<li><a href="#%s">%s</a></li>' % (a, b) fo
 portfolio = head('Portfolio') + '<body>\n' + nav('Portfolio') + '<main id="main" tabindex="-1">\n' + \
     page_head('Portfolio', 'A selection of my work, from live election graphics and data interactives to 3D, print and illustration', jump) + \
     pf_sections + '</main>\n' + FOOT + '</body>\n</html>\n'
-open('portfolio.html', 'w').write(portfolio)
+open('portfolio.html', 'w').write(finish(portfolio))
 
 # ------------------------------------------------------------------ CV
-cv = read('cv.html')
+cv = read('site-src/cv-content.html')
 intro = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', re.search(r'<section class="cv-intro">.*?<p class="standfirst standfirst-bold">(.*?)</p>', cv, re.S).group(1))).strip()
 intro = intro.replace('For more than three decades I\'ve helped', 'I\'ve spent my career helping')
 i = cv.index('<section class="experience">'); j = cv.index('</section>', i)
@@ -186,7 +228,7 @@ cvpage = head('CV') + '<body>\n' + nav('CV') + '<main id="main" tabindex="-1">\n
     </div>
   </section>
 ''' % (roles, moments, skills) + '</main>\n' + FOOT + '</body>\n</html>\n'
-open('cv.html', 'w').write(cvpage)
+open('cv.html', 'w').write(finish(cvpage))
 
 # ------------------------------------------------------------------ Contact
 contact = head('Contact') + '<body>\n' + nav('Contact') + '<main id="main" tabindex="-1">\n' + \
@@ -200,19 +242,19 @@ contact = head('Contact') + '<body>\n' + nav('Contact') + '<main id="main" tabin
     </div>
   </section>
 ''' + '</main>\n' + FOOT + '</body>\n</html>\n'
-open('contact.html', 'w').write(contact)
+open('contact.html', 'w').write(finish(contact))
 
 # ------------------------------------------------------------------ Studio (reuses the current gallery and viewer)
-st = read('studio.html')
+st = read('site-src/studio-generated.html')
 mi = st.index('<main'); mi = st.index('>', mi) + 1; me = st.index('</main>')
 body = st[mi:me]
 lb = st[st.index('<div class="pf-lightbox"'):st.index('<script src="assets/script.js')]
 strip = st[st.index('<nav class="standfirst hero-strap pf-strapnav"'):st.index('</nav>', st.index('pf-strapnav')) + 6]
-fix = lambda t: t.replace('src="assets/', 'src="../assets/').replace('href="assets/', 'href="../assets/').replace('data-full="assets/', 'data-full="../assets/')
+fix = lambda t: t   # content paths are already root-relative
 extra_css = '<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=31">\n<link rel="stylesheet" href="../assets/portfolio/studio.css?v=21">\n'
-studio = head('Studio', extra_css).replace('<link rel="stylesheet" href="redesign.css', '<link rel="stylesheet" href="redesign.css') + \
+studio = head('Studio', extra_css) + \
     '<body class="pf-page st-page rd-studio">\n' + nav('Studio') + \
     page_head('Portrait commissions', None) + fix(strip) + '\n<main id="main" tabindex="-1">\n' + fix(body) + '</main>\n' + FOOT + fix(lb) + \
     '<script src="../assets/portfolio/portfolio.js?v=16"></script>\n</body>\n</html>\n'
-open('studio.html', 'w').write(studio)
+open('studio.html', 'w').write(finish(studio))
 print('ok: portfolio, cv, contact, studio')

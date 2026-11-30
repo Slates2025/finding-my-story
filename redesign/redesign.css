@@ -117,7 +117,7 @@ h2{
 }
 .band--deep h2{ color:#fff; }
 h3{
-    display:flex; gap:.6em; align-items:baseline;
+    display:flex; gap:.3em; align-items:baseline;
     margin:0 0 .5em; font-family:var(--font-head); font-weight:400;
     font-size:var(--h3); line-height:1.15;
 }
@@ -345,3 +345,39 @@ h3 .t{ color:var(--denim); }
 .rd-studio .site-foot{ background:#000; }
 @media (max-width:760px){ .foot-links{ gap:40px; } }
 .rd-studio .st-cta .project-button{ margin-top:1.8rem; }
+
+/* ---- Phones: hero ---- */
+@media (max-width:760px){
+    :root{ --display:12vw; }                       /* STORYTELLER fits with margin to spare */
+    .nav{ padding:12px 0 4px; row-gap:0; }
+    .hero{ justify-content:flex-start; padding-top:clamp(32px, 9vh, 72px); }
+    .hero .intro{ font-size:1.05rem; }
+}
+
+/* ---- Phones: a slimmer footer ---- */
+@media (max-width:760px){
+    .site-foot{ font-size:.9rem; }
+    .foot-inner{ gap:20px; padding:36px 0 24px; }
+    .foot-name{ font-size:1.35rem; }
+    .foot-brand p{ font-size:.85rem; }
+    .foot-links{ display:block; }
+    .foot-links ul{ display:flex; flex-wrap:wrap; gap:4px 18px; }
+    .foot-links ul + ul{ margin-top:10px; }
+    .foot-links li{ margin:0; }
+    .foot-base{ display:block; padding:16px 0 20px; font-size:.78rem; }
+    .foot-base p + p{ margin-top:.3em; }
+}
+
+/* A card spanning the full row */
+.card--full{ grid-column:1 / -1; }
+.card--full .card-media{ aspect-ratio:21 / 9; }
+@media (max-width:760px){ .card--full .card-media{ aspect-ratio:16 / 9; } }
+
+/* ---- Phones: one project per row ---- */
+@media (max-width:760px){
+    .cards{ grid-template-columns:1fr; gap:36px; }
+    .card--wide, .card--full{ grid-column:auto; }
+    .card--wide .card-media{ aspect-ratio:16 / 9; height:auto; }
+    .card-title{ font-size:1.35rem; }
+    .card-line{ font-size:.95rem; }
+}

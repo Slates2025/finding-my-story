@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ROOT = '..'
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 
-CSSV = 'v=26'
+CSSV = 'v=31'
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 
 def head(title, extra_css=''):
@@ -77,21 +77,21 @@ WOB = "https://insights.nzherald.co.nz/data/media/67a3e171ebe3-Comp-1_1.mp4"
 RESULTS = "https://www.nzherald.co.nz/nz/nz-election-results-live-explore-electorates-parliament-and-voting-places/ODTVE6BTZJDJ3ODDBMAYGLGWAY/"
 POLICY = "https://www.nzherald.co.nz/nz/politics/election-2026-education-health-housing-tax-every-major-party-policy-so-far/premium/FWB6GDGKLVAIRBHCPDWFQ7ISX4/"
 
-def card(thumb, title, line, tag, href, ext=True, wide=False, note='', video=None, framed=False):
+def card(thumb, title, line, tag, href, ext=True, wide=False, note='', video=None, framed=False, full=False):
     media = ('<video src="%s" muted loop autoplay playsinline aria-hidden="true"></video>' % video) if video else \
             '<img src="../assets/portfolio/thumbs/%s.jpg" alt="" loading="lazy">' % thumb
     tgt = ' target="_blank" rel="noopener noreferrer"' if ext else ''
     return ('<a class="card%s%s" href="%s"%s><span class="card-media">%s</span>'
             '<span class="card-tag">%s</span><span class="card-title">%s</span><span class="card-line">%s</span>%s</a>') % (
-        ' card--wide' if wide else '', ' card--framed' if framed else '', href, tgt, media, html.escape(tag), html.escape(title), html.escape(line),
+        (' card--full' if full else (' card--wide' if wide else '')), ' card--framed' if framed else '', href, tgt, media, html.escape(tag), html.escape(title), html.escape(line),
         '<span class="card-note">%s</span>' % html.escape(note) if note else '')
 
 groups = [
  ('election', 'Election 2026', 'band--mist', 'Live results graphics, a policy grid, an explainer and a prototype for the NZ Herald’s 2026 election coverage.', [
    card('elect-results', 'Election results live', 'A live electorate map and a 3D seating plan of Parliament, fed by Electoral Commission results.', 'Design and build · 3D', RESULTS, wide=True, framed=True),
-   card('policy-grid', 'Every major party policy', 'A policy grid built with the Herald’s product team.', 'Data · Product', POLICY, note='Subscriber story: behind the NZ Herald paywall.', framed=True),
-   card('mmp', 'What is MMP?', 'An animated explainer of New Zealand’s voting system.', 'Motion graphics', '../assets/images/mmp-explainer.mp4'),
    card('policy-match', 'Policy Match', 'A quiz matching readers with parties. Designed and built, not published.', 'Prototype · Design and build', '../assets/work/policy-match.html', framed=True),
+   card('mmp', 'What is MMP?', 'An animated explainer of New Zealand’s voting system.', 'Motion graphics', '../assets/images/mmp-explainer.mp4', full=True),
+   card('policy-grid', 'Every major party policy', 'A policy grid built with the Herald’s product team.', 'Data · Product', POLICY, note='Subscriber story: behind the NZ Herald paywall.', framed=True),
  ]),
  ('data', 'Data and interactive', 'band--white', 'Interactive stories and tools that help people explore complicated subjects.', [
    card('whenua', 'Whenua: Our Land, Our History', 'Design lead on an interactive history now used as a teaching resource.', 'Design lead · Interactive', NZH_W, wide=True),

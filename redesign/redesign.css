@@ -313,3 +313,25 @@ h3 .t{ color:var(--denim); }
     .cards{ grid-template-columns:1fr 1fr; }
     .skills{ grid-template-columns:1fr; }
 }
+.band h2.skills-title{ max-width:1020px; margin-left:auto; margin-right:auto; }
+
+/* Skills as simple lists, one per line */
+.skill-list{ margin:0; padding:0; list-style:none; }
+.skill-list li{ padding:.55em 0; border-top:1px solid var(--slate); color:var(--text); font-size:1rem; line-height:1.4; }
+.skill-list li:last-child{ border-bottom:1px solid var(--slate); }
+.skill-note{ display:block; margin-top:.2em; font-size:.85rem; color:var(--text-soft); }
+
+/* ---- Site footer: a black strip ---- */
+.site-foot{ background:#000; color:#C9D2DB; font-size:.95rem; }
+.site-foot a{ color:#fff; text-decoration:none; }
+.site-foot a:hover{ color:var(--sky); text-decoration:underline; }
+.foot-inner{ display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding:56px 0 40px; }
+.foot-name{ font-family:var(--font-head); font-size:1.75rem; text-transform:uppercase; letter-spacing:.04em; }
+.foot-brand p{ margin:.2em 0 0; color:#9AA6B2; }
+.foot-links{ display:flex; gap:64px; }
+.foot-links ul{ margin:0; padding:0; list-style:none; }
+.foot-links li{ margin-bottom:.6em; }
+.foot-base{ display:flex; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; padding:20px 0 28px; border-top:1px solid rgba(255,255,255,.14); font-size:.85rem; color:#9AA6B2; }
+.foot-base p{ margin:0; }
+.rd-studio .site-foot{ background:#000; }
+@media (max-width:760px){ .foot-links{ gap:40px; } }

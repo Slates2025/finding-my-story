@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ROOT = '..'
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 
-CSSV = 'v=20'
+CSSV = 'v=24'
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 
 def head(title, extra_css=''):
@@ -44,7 +44,33 @@ def page_head(title, lead=None, extra=''):
   </section>
 ''' % (title, '<p class="lead page-lead">%s</p>' % lead if lead else '', extra)
 
-FOOT = '<footer class="wrap foot">© Paul Slater · slatesdesign.com</footer>\n'
+FOOT = '''<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <a class="foot-name" href="index.html">Paul Slater</a>
+      <p>Visual storyteller</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <ul>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="studio.html">Studio</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/paul-slater-60a20854/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/slatesart/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="../assets/Paul-Slater-CV.pdf" download="Paul-Slater-CV.pdf">Download CV</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© 2026 Paul Slater</p>
+    <p>Designed and built by Paul Slater, with assistance from Claude Code</p>
+  </div>
+</footer>
+'''
 
 # ------------------------------------------------------------------ Portfolio
 NZH_W = "https://www.nzherald.co.nz/hawkes-bay-today/news/whenua-interactive-the-history-of-how-new-zealand-land-moved-out-of-maori-ownership-use-our-map-to-search-your-area/AK3CEOK5QVGYLE6MO5UGI4H5ZA/"
@@ -129,7 +155,17 @@ def accordion_body(label):
     return seg[a:b]
 moments = accordion_body('Moments that shaped me</h2>')
 skills_raw = accordion_body('Skills</h2>')
-skills = ''.join('<div class="skill"><h3>%s</h3>%s</div>' % (t, body) for t, body in re.findall(r'<h3>(.*?)</h3>(.*?)(?=<h3>|$)', skills_raw, re.S))
+def skill_list(body):
+    out = []
+    for ptxt in re.findall(r'<p[^>]*>(.*?)</p>', body, re.S):
+        t = re.sub(r'\s+', ' ', ptxt).strip()
+        if ':' in t:   # e.g. "HTML • CSS • JavaScript: a working knowledge…" -> one line with a note
+            t, note = t.split(':', 1)
+            out.append('%s<span class="skill-note">%s</span>' % (' · '.join(x.strip() for x in t.split('•')), note.strip()[0].upper() + note.strip()[1:]))
+        else:
+            out += [x.strip() for x in t.split('•') if x.strip()]
+    return '<ul class="skill-list">' + ''.join('<li>%s</li>' % x for x in out) + '</ul>'
+skills = ''.join('<div class="skill"><h3>%s</h3>%s</div>' % (t, skill_list(body)) for t, body in re.findall(r'<h3>(.*?)</h3>(.*?)(?=<h3>|$)', skills_raw, re.S))
 cvpage = head('CV') + '<body>\n' + nav('CV') + '<main id="main" tabindex="-1">\n' + \
     page_head('CV', None, '<p class="page-intro">%s</p><a class="btn" href="../assets/Paul-Slater-CV.pdf" download="Paul-Slater-CV.pdf">Download CV (PDF)</a>' % html.escape(intro)) + \
     '''  <section class="band band--mist" aria-labelledby="exp-t">
@@ -146,7 +182,7 @@ cvpage = head('CV') + '<body>\n' + nav('CV') + '<main id="main" tabindex="-1">\n
   </section>
   <section class="band band--slate-light" aria-labelledby="sk-t">
     <div class="wrap">
-      <h2 id="sk-t" class="center-col">Skills</h2>
+      <h2 id="sk-t" class="skills-title">Skills</h2>
       <div class="skills">%s</div>
     </div>
   </section>

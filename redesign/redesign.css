@@ -30,8 +30,9 @@
     --content:1200px;
     --text-col:720px;
     --gutter:24px;
-    --band-pad:clamp(64px, 8vw, 112px);
+    --band-pad:clamp(40px, 4vw, 56px);
     --gap:24px;
+    --hero-gap:.5rem;        /* space between name, headline and intro */
 }
 
 /* ---- Base ---- */
@@ -59,9 +60,10 @@ p{ margin:0 0 1em; }
     padding:20px 0;
 }
 .nav .home{
-    font-family:var(--font-head); font-size:1.25rem; letter-spacing:.06em;
-    color:var(--text); text-decoration:none; text-transform:uppercase;
+    font-family:var(--font-body); font-size:.95rem; font-weight:400;
+    color:var(--text-soft); text-decoration:none; padding:10px 0;
 }
+.nav .home:hover{ color:var(--denim); }
 .nav ul{ display:flex; gap:28px; margin:0; padding:0; list-style:none; font-size:.95rem; }
 .nav a{ color:var(--text-soft); text-decoration:none; padding:10px 0; }
 .nav a:hover, .nav a[aria-current]{ color:var(--denim); }
@@ -71,16 +73,16 @@ p{ margin:0 0 1em; }
 /* ---- Hero ---- */
 .hero{ padding:clamp(48px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); }
 .hero .name{
-    margin:0 0 .4rem; font-family:var(--font-head); font-size:clamp(1.2rem, 2vw, 1.6rem);
+    margin:0 0 var(--hero-gap); font-family:var(--font-head); font-size:var(--h2); font-weight:400; line-height:1;
     letter-spacing:.06em; text-transform:uppercase; color:var(--denim);
 }
 .hero h1{
     margin:0; font-family:var(--font-head); font-weight:400;
-    font-size:var(--display); line-height:.86; letter-spacing:-.01em; text-transform:uppercase;
+    font-size:var(--display); line-height:.78; letter-spacing:-.01em; text-transform:uppercase;
     padding-left:clamp(0px, 5vw, 64px);
 }
 .hero .intro{
-    max-width:30rem; margin:clamp(20px, 3vw, 32px) 0 0 auto;
+    max-width:30rem; margin:var(--hero-gap) 0 0 auto;
     font-size:1.2rem; color:var(--text-soft);
 }
 .hero .down{
@@ -101,7 +103,7 @@ p{ margin:0 0 1em; }
 .band--deep a{ color:var(--sky); }
 
 h2{
-    margin:0 0 .6em; font-family:var(--font-head); font-weight:400;
+    margin:0 0 .4em; font-family:var(--font-head); font-weight:400;
     font-size:var(--h2); line-height:1.1; color:var(--denim);
 }
 .band--deep h2{ color:#fff; }
@@ -117,15 +119,15 @@ h3 .t{ color:var(--denim); }
 /* ---- About ---- */
 .about{ display:grid; grid-template-columns:minmax(0, 260px) minmax(0, var(--text-col)); gap:40px; align-items:start; }
 .about img{ width:100%; aspect-ratio:4 / 5; object-fit:cover; object-position:top; }
-.about .lead{ font-weight:700; font-size:1.25rem; margin-bottom:.8em; }
+.lead{ font-family:var(--font-body); font-weight:700; font-size:1.25rem; line-height:1.4; color:var(--text); margin-bottom:.8em; }
 
 /* ---- Work examples ---- */
-.how-intro{ margin-bottom:0; font-size:1.2rem; color:var(--text-soft); }
-.figure{ margin:32px 0; }
+.how-intro{ margin-top:0; margin-bottom:0; }
+.figure{ margin:24px 0; }
 .figure img{ width:100%; }
 .figure--framed img{ border:1px solid var(--slate); }
-.pair{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin:32px 0; }
-.split{ display:grid; grid-template-columns:minmax(0, 380px) minmax(0, 1fr); gap:48px; align-items:center; margin-top:32px; }
+.pair{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin:24px 0; }
+.split{ display:grid; grid-template-columns:minmax(0, 380px) minmax(0, 1fr); gap:48px; align-items:center; margin-top:24px; }
 .example{ max-width:var(--text-col); font-size:var(--small); }
 .example .label{ margin:0 0 .6em; font-weight:700; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--denim); }
 .example dl{ margin:0; display:grid; grid-template-columns:max-content 1fr; gap:.4em 1em; }
@@ -165,3 +167,51 @@ h3 .t{ color:var(--denim); }
     .example dl{ grid-template-columns:1fr; gap:.1em; }
     .example dd{ margin-bottom:.6em; }
 }
+
+
+/* ---- Hero fills the first screen ----
+   The hero takes the whole window (minus the nav), so About me starts just
+   below the fold; the arrow sits at the bottom edge. */
+.hero{
+    position:relative;
+    min-height:calc(100svh - 72px);
+    display:flex; flex-direction:column; justify-content:center;
+    padding:48px 0 120px;
+}
+.hero .down{
+    position:absolute; left:50%; bottom:32px; margin:0;
+    transform:translateX(-50%);
+}
+
+/* ---- Centred text column ----
+   Headings and text sit in a centred column; images keep the full width. */
+.band h2, .band h3, .principle, .how-intro, .example, .band .col{
+    max-width:var(--text-col);
+    margin-left:auto; margin-right:auto;
+}
+/* About: photo and text centred together, heading aligned with them */
+#about h2, .about{ max-width:1020px; margin-left:auto; margin-right:auto; }
+/* Side-by-side layouts: centred as a block, text left-aligned inside */
+.split{ max-width:1020px; margin-left:auto; margin-right:auto; }
+.split .example, .split .col, .split h2{ margin-left:0; margin-right:0; }
+
+/* Buttons left-aligned with the text above them */
+.example > .btn{ margin-top:1.8rem; }
+
+/* Images that sit at the text-column width instead of full width */
+.figure--col{ max-width:var(--text-col); margin-left:auto; margin-right:auto; }
+
+/* Live 3D model (the same viewer the Portfolio uses) */
+.model3d{ aspect-ratio:16 / 9; background:#111 url('../assets/portfolio/thumbs/wellington.jpg') center / cover no-repeat; overflow:hidden; }
+.model3d iframe{ display:block; width:100%; height:100%; border:0; }
+
+/* A tall image above its text, narrower than the text column */
+.figure--portrait{ max-width:420px; margin-left:auto; margin-right:auto; }
+
+/* Small "See my work" link under the hero intro */
+.hero-link{ max-width:30rem; margin:.6rem 0 0 auto; font-size:1rem; }
+.hero-link a{ display:inline-flex; align-items:center; gap:.4rem; font-weight:700; text-decoration:none; }
+.hero-link a svg{ transition:transform .2s ease; }
+.hero-link a:hover{ text-decoration:underline; }
+.hero-link a:hover svg{ transform:translateX(3px); }
+@media (max-width:760px){ .hero-link{ margin-left:0; } }

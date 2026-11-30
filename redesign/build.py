@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ROOT = '..'
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 
-CSSV = 'v=25'
+CSSV = 'v=26'
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 
 def head(title, extra_css=''):
@@ -17,9 +17,7 @@ def head(title, extra_css=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Paul Slater | %s (redesign prototype)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@300..700&display=swap">
+<link rel="preload" href="../assets/fonts/rokkitt-regular.woff2" as="font" type="font/woff2" crossorigin>
 %s<link rel="stylesheet" href="redesign.css?%s">
 </head>
 ''' % (title, extra_css, CSSV)

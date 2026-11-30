@@ -3,6 +3,15 @@
    Every design decision lives in these variables: change a value
    here and it updates everywhere.
 ========================================================== */
+/* Rokkitt, self-hosted (Regular only, Latin incl. macrons). Licence: assets/fonts/Rokkitt-OFL.txt */
+@font-face{
+    font-family:"Rokkitt";
+    src:url("../assets/fonts/rokkitt-regular.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+}
+
 :root{
     /* Palette: slate (a nod to "Slates") */
     --white:#FFFFFF;

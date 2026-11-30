@@ -1,0 +1,183 @@
+# Builds the redesign prototype pages (Portfolio, CV, Contact, Studio) from the
+# current site's content, using the new styles in redesign.css.
+# Run from the site folder:  python3 redesign/build.py
+import os, re, html
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+ROOT = '..'
+def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
+
+CSSV = 'v=20'
+ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+
+def head(title, extra_css=''):
+    return '''<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paul Slater | %s (redesign prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@300..700&display=swap">
+%s<link rel="stylesheet" href="redesign.css?%s">
+</head>
+''' % (title, extra_css, CSSV)
+
+def nav(current):
+    items = [('Portfolio', 'portfolio.html'), ('About', 'index.html#about'), ('CV', 'cv.html'), ('Contact', 'contact.html')]
+    lis = ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if t == current else '', t) for t, h in items)
+    lis += '<li class="studio"><a href="studio.html"%s>Studio</a></li>' % (' aria-current="page"' if current == 'Studio' else '')
+    return '''<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="home" href="index.html">Paul Slater</a>
+    <ul>%s</ul>
+  </nav>
+</header>
+''' % lis
+
+def page_head(title, lead=None, extra=''):
+    return '''  <section class="page-head wrap">
+    <h1>%s</h1>
+    %s%s
+  </section>
+''' % (title, '<p class="lead page-lead">%s</p>' % lead if lead else '', extra)
+
+FOOT = '<footer class="wrap foot">© Paul Slater · slatesdesign.com</footer>\n'
+
+# ------------------------------------------------------------------ Portfolio
+NZH_W = "https://www.nzherald.co.nz/hawkes-bay-today/news/whenua-interactive-the-history-of-how-new-zealand-land-moved-out-of-maori-ownership-use-our-map-to-search-your-area/AK3CEOK5QVGYLE6MO5UGI4H5ZA/"
+VIVA = "https://www.nzherald.co.nz/viva/food-drink/the-viva-top-50-auckland-restaurants-2025/premium/CYNLC3WLTJFPLMJL3GXCHBHXQQ/"
+WOB = "https://insights.nzherald.co.nz/data/media/67a3e171ebe3-Comp-1_1.mp4"
+RESULTS = "https://www.nzherald.co.nz/nz/nz-election-results-live-explore-electorates-parliament-and-voting-places/ODTVE6BTZJDJ3ODDBMAYGLGWAY/"
+POLICY = "https://www.nzherald.co.nz/nz/politics/election-2026-education-health-housing-tax-every-major-party-policy-so-far/premium/FWB6GDGKLVAIRBHCPDWFQ7ISX4/"
+
+def card(thumb, title, line, tag, href, ext=True, wide=False, note='', video=None, framed=False):
+    media = ('<video src="%s" muted loop autoplay playsinline aria-hidden="true"></video>' % video) if video else \
+            '<img src="../assets/portfolio/thumbs/%s.jpg" alt="" loading="lazy">' % thumb
+    tgt = ' target="_blank" rel="noopener noreferrer"' if ext else ''
+    return ('<a class="card%s%s" href="%s"%s><span class="card-media">%s</span>'
+            '<span class="card-tag">%s</span><span class="card-title">%s</span><span class="card-line">%s</span>%s</a>') % (
+        ' card--wide' if wide else '', ' card--framed' if framed else '', href, tgt, media, html.escape(tag), html.escape(title), html.escape(line),
+        '<span class="card-note">%s</span>' % html.escape(note) if note else '')
+
+groups = [
+ ('election', 'Election 2026', 'band--mist', 'Live results graphics, a policy grid, an explainer and a prototype for the NZ Herald’s 2026 election coverage.', [
+   card('elect-results', 'Election results live', 'A live electorate map and a 3D seating plan of Parliament, fed by Electoral Commission results.', 'Design and build · 3D', RESULTS, wide=True, framed=True),
+   card('policy-grid', 'Every major party policy', 'A policy grid built with the Herald’s product team.', 'Data · Product', POLICY, note='Subscriber story: behind the NZ Herald paywall.', framed=True),
+   card('mmp', 'What is MMP?', 'An animated explainer of New Zealand’s voting system.', 'Motion graphics', '../assets/images/mmp-explainer.mp4'),
+   card('policy-match', 'Policy Match', 'A quiz matching readers with parties. Designed and built, not published.', 'Prototype · Design and build', '../assets/work/policy-match.html', framed=True),
+ ]),
+ ('data', 'Data and interactive', 'band--white', 'Interactive stories and tools that help people explore complicated subjects.', [
+   card('whenua', 'Whenua: Our Land, Our History', 'Design lead on an interactive history now used as a teaching resource.', 'Design lead · Interactive', NZH_W, wide=True),
+   card('minwage', 'Can you live on the minimum wage?', 'A calculator I designed and built. Tell it about your life; it works out what’s left.', 'Data interactive · Concept', '../assets/work/minwage-interactive.html', framed=True),
+   card('viva', 'Viva Top 50 Auckland Restaurants', 'An interactive guide to the city’s best restaurants.', 'Interactive design', VIVA, framed=True),
+   card('deep-trouble', 'Deep Trouble', 'Immersive long-form: how climate change has reached the world’s end.', 'Long-form · Shorthand', '../assets/images/shorthand-showcase.html'),
+   card('the-spy', 'The Spy', 'An illustrated long-form story.', 'Long-form · Illustration', '../assets/images/shorthand-the-spy.html'),
+ ]),
+ ('motion', 'Motion and 3D', 'band--slate-light', 'Explainers, animation and explorable 3D cities.', [
+   card('wellington', 'Wellington in 3D', 'A city built from open government data. Drag to explore.', '3D · Open data', '../model.html?city=wellington', ext=True, wide=True),
+   card('fentanyl', 'Fentanyl in New Zealand', 'A motion graphic on a crisis waiting to happen.', 'Motion graphics', '../assets/images/turning-ideas.mp4'),
+   card('drone', 'Iran’s Shahed-136 drone', 'An interactive 3D breakdown of how the drone works.', 'Interactive · 3D', '../assets/images/drone-embed.html'),
+   card('auckland', 'Auckland in 3D', 'A hand-built model of the CBD and waterfront.', '3D · Blender', '../model.html?city=auckland'),
+   card(None, 'How the wobble seam works', 'An animated explainer for cricket fans.', 'Motion graphics · Sport', WOB, video=WOB),
+ ]),
+]
+pf_sections = ''
+for gid, gtitle, band, glead, cards in groups:
+    pf_sections += '''  <section class="band %s" id="%s" aria-labelledby="%s-t">
+    <div class="wrap">
+      <h2 id="%s-t" class="group-title">%s</h2>
+      <p class="group-lead">%s</p>
+      <div class="cards">%s</div>
+    </div>
+  </section>
+''' % (band, gid, gid, gid, gtitle, glead, ''.join(cards))
+pf_sections += '''  <section class="band band--white" id="print" aria-labelledby="print-t">
+    <div class="wrap">
+      <h2 id="print-t" class="group-title">Editorial and print</h2>
+      <p class="group-lead">Newspaper and magazine design: covers, features, special reports, infographics and full redesigns.</p>
+      <div class="slideshow"><iframe src="../assets/images/slideshow-print-portfolio.html?v=3" title="Print: a slideshow of newspaper and magazine design" loading="lazy" scrolling="no"></iframe></div>
+    </div>
+  </section>
+  <section class="band band--mist" id="illustration" aria-labelledby="ill-t">
+    <div class="wrap">
+      <h2 id="ill-t" class="group-title">Illustration</h2>
+      <p class="group-lead">Editorial illustration on deadline: ideas created to stop readers and sell the story, often in hours rather than weeks.</p>
+      <div class="slideshow"><iframe src="../assets/images/slideshow-illustrations.html?v=3" title="Editorial illustration: a slideshow" loading="lazy" scrolling="no"></iframe></div>
+    </div>
+  </section>
+'''
+jump = '<ul class="jump">' + ''.join('<li><a href="#%s">%s</a></li>' % (a, b) for a, b in [
+    ('election', 'Election 2026'), ('data', 'Data and interactive'), ('motion', 'Motion and 3D'), ('print', 'Editorial and print'), ('illustration', 'Illustration')]) + '</ul>'
+portfolio = head('Portfolio') + '<body>\n' + nav('Portfolio') + '<main id="main" tabindex="-1">\n' + \
+    page_head('Portfolio', 'A selection of my work, from live election graphics and data interactives to 3D, print and illustration', jump) + \
+    pf_sections + '</main>\n' + FOOT + '</body>\n</html>\n'
+open('portfolio.html', 'w').write(portfolio)
+
+# ------------------------------------------------------------------ CV
+cv = read('cv.html')
+intro = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', re.search(r'<section class="cv-intro">.*?<p class="standfirst standfirst-bold">(.*?)</p>', cv, re.S).group(1))).strip()
+i = cv.index('<section class="experience">'); j = cv.index('</section>', i)
+roles = cv[i + len('<section class="experience">'):j]
+roles = roles.replace('<h2>', '<h3 class="role-title">').replace('</h2>', '</h3>').replace('href="portfolio.html', 'href="portfolio.html')
+def accordion_body(label):
+    k = cv.index(label); e = cv.index('</section>', k)
+    seg = cv[k:e]
+    a = seg.index('<h3>'); b = seg.rindex('</p>') + 4
+    return seg[a:b]
+moments = accordion_body('Moments that shaped me</h2>')
+skills_raw = accordion_body('Skills</h2>')
+skills = ''.join('<div class="skill"><h3>%s</h3>%s</div>' % (t, body) for t, body in re.findall(r'<h3>(.*?)</h3>(.*?)(?=<h3>|$)', skills_raw, re.S))
+cvpage = head('CV') + '<body>\n' + nav('CV') + '<main id="main" tabindex="-1">\n' + \
+    page_head('CV', None, '<p class="page-intro">%s</p><a class="btn" href="../assets/Paul-Slater-CV.pdf" download="Paul-Slater-CV.pdf">Download CV (PDF)</a>' % html.escape(intro)) + \
+    '''  <section class="band band--mist" aria-labelledby="exp-t">
+    <div class="wrap col-wrap">
+      <h2 id="exp-t">Experience</h2>
+      <div class="roles">%s</div>
+    </div>
+  </section>
+  <section class="band band--white" aria-labelledby="mom-t">
+    <div class="wrap col-wrap moments">
+      <h2 id="mom-t">Moments that shaped me</h2>
+      %s
+    </div>
+  </section>
+  <section class="band band--slate-light" aria-labelledby="sk-t">
+    <div class="wrap">
+      <h2 id="sk-t" class="center-col">Skills</h2>
+      <div class="skills">%s</div>
+    </div>
+  </section>
+''' % (roles, moments, skills) + '</main>\n' + FOOT + '</body>\n</html>\n'
+open('cv.html', 'w').write(cvpage)
+
+# ------------------------------------------------------------------ Contact
+contact = head('Contact') + '<body>\n' + nav('Contact') + '<main id="main" tabindex="-1">\n' + \
+    page_head('Contact', 'Whether you have a project in mind, a question, or simply want to say hello, I’d be delighted to hear from you') + \
+    '''  <section class="band band--mist">
+    <div class="wrap contact-list">
+      <a class="contact-item" href="mailto:paulrobertslater1972@gmail.com"><span class="ci-label">Email</span><span class="ci-value">paulrobertslater1972@gmail.com</span></a>
+      <a class="contact-item" href="https://www.linkedin.com/in/paul-slater-60a20854/" target="_blank" rel="noopener noreferrer"><span class="ci-label">LinkedIn</span><span class="ci-value">linkedin.com/in/paul-slater</span></a>
+      <a class="contact-item" href="https://www.instagram.com/slatesart/" target="_blank" rel="noopener noreferrer"><span class="ci-label">Instagram</span><span class="ci-value">@slatesart</span></a>
+      <a class="contact-item" href="../assets/Paul-Slater-CV.pdf" download="Paul-Slater-CV.pdf"><span class="ci-label">CV</span><span class="ci-value">Download (PDF)</span></a>
+    </div>
+  </section>
+''' + '</main>\n' + FOOT + '</body>\n</html>\n'
+open('contact.html', 'w').write(contact)
+
+# ------------------------------------------------------------------ Studio (reuses the current gallery and viewer)
+st = read('studio.html')
+mi = st.index('<main'); mi = st.index('>', mi) + 1; me = st.index('</main>')
+body = st[mi:me]
+lb = st[st.index('<div class="pf-lightbox"'):st.index('<script src="assets/script.js')]
+strip = st[st.index('<nav class="standfirst hero-strap pf-strapnav"'):st.index('</nav>', st.index('pf-strapnav')) + 6]
+fix = lambda t: t.replace('src="assets/', 'src="../assets/').replace('href="assets/', 'href="../assets/').replace('data-full="assets/', 'data-full="../assets/')
+extra_css = '<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=31">\n<link rel="stylesheet" href="../assets/portfolio/studio.css?v=21">\n'
+studio = head('Studio', extra_css).replace('<link rel="stylesheet" href="redesign.css', '<link rel="stylesheet" href="redesign.css') + \
+    '<body class="pf-page st-page rd-studio">\n' + nav('Studio') + \
+    page_head('Portrait commissions', None) + fix(strip) + '\n<main id="main" tabindex="-1">\n' + fix(body) + '</main>\n' + FOOT + fix(lb) + \
+    '<script src="../assets/portfolio/portfolio.js?v=16"></script>\n</body>\n</html>\n'
+open('studio.html', 'w').write(studio)
+print('ok: portfolio, cv, contact, studio')

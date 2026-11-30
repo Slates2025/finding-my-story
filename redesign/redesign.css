@@ -381,3 +381,15 @@ h3 .t{ color:var(--denim); }
     .card-title{ font-size:1.35rem; }
     .card-line{ font-size:.95rem; }
 }
+
+/* Contact: label directly above each link, all left-aligned */
+.contact-item{ flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:4px; padding:20px 0; }
+
+/* Page intros: the same light style as the homepage intro */
+.page-head .page-lead, .page-head .page-intro{
+    max-width:var(--text-col); margin:0;
+    font-family:var(--font-body); font-weight:400; font-size:1.2rem; line-height:1.6; color:var(--text-soft);
+}
+@media (max-width:760px){
+    .page-head .page-lead, .page-head .page-intro{ font-size:1.05rem; }
+}

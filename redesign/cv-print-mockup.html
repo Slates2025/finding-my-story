@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Paul Slater CV (print mock-up)</title>
+<style>
+@font-face{ font-family:"Rokkitt"; src:url("../assets/fonts/rokkitt-regular.woff2") format("woff2"); font-weight:400; }
+:root{ --denim:#3A5A8C; --deep:#1F2A33; --soft:#4A5763; --slate:#CFD9E2; --mist:#EFF3F6; }
+@page{ size:A4; margin:0; }
+*{ box-sizing:border-box; }
+body{ margin:0; background:#9AA3AD; font:400 9.4pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; color:var(--deep); }
+.sheet{ width:210mm; height:297mm; margin:10mm auto; padding:16mm 16mm 14mm; background:#fff; position:relative; overflow:hidden; }
+@media print{ body{ background:none; } .sheet{ margin:0; page-break-after:always; } }
+.rk{ font-family:"Rokkitt", Rockwell, Georgia, serif; font-weight:400; }
+
+/* Header */
+.head{ display:flex; justify-content:space-between; align-items:flex-end; padding-bottom:6mm; border-bottom:1.2pt solid var(--deep); }
+.head h1{ margin:0; font-family:"Rokkitt", Rockwell, Georgia, serif; font-weight:400; font-size:34pt; line-height:.85; letter-spacing:.01em; text-transform:uppercase; }
+.head .role{ margin:2.5mm 0 0; font-family:"Rokkitt", Rockwell, Georgia, serif; font-size:14pt; color:var(--denim); }
+.head .contact{ text-align:right; font-size:8.6pt; line-height:1.6; color:var(--soft); }
+.head .contact b{ color:var(--denim); font-weight:700; }
+.intro{ margin:5mm 0 0; font-size:10.4pt; line-height:1.5; color:var(--deep); }
+
+/* Two columns */
+.cols{ display:grid; grid-template-columns:52mm 1fr; gap:9mm; margin-top:6mm; }
+.side{ padding-top:1mm; }
+.side h2, .main h2{ margin:0 0 2.5mm; font-family:"Rokkitt", Rockwell, Georgia, serif; font-weight:400; font-size:13pt; color:var(--denim); text-transform:uppercase; letter-spacing:.06em; }
+.side h3{ margin:4mm 0 1.2mm; font-size:8pt; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--deep); }
+.side ul{ margin:0; padding:0; list-style:none; }
+.side li{ padding:1.1mm 0; border-top:.5pt solid var(--slate); font-size:8.6pt; line-height:1.35; }
+.side li:last-child{ border-bottom:.5pt solid var(--slate); }
+.side .note{ display:block; font-size:7.6pt; color:var(--soft); }
+.side .block{ margin-top:6mm; }
+.side p{ margin:0; font-size:8.6pt; color:var(--soft); }
+.side a{ color:var(--denim); text-decoration:none; }
+.panel{ background:var(--mist); padding:4mm; margin-top:6mm; }
+
+.role-item{ padding:3.4mm 0; border-top:.5pt solid var(--slate); }
+.role-item:first-of-type{ border-top:0; padding-top:0; }
+.role-item h3{ margin:0; font-family:"Rokkitt", Rockwell, Georgia, serif; font-weight:400; font-size:13pt; line-height:1.15; color:var(--denim); }
+.meta{ margin:.6mm 0 1.6mm; font-size:8.6pt; color:var(--soft); }
+.meta b{ color:var(--deep); }
+.role-item p{ margin:0 0 1.4mm; }
+.role-item ul{ margin:0; padding-left:3.6mm; }
+.role-item li{ margin-bottom:.8mm; }
+.role-item li::marker{ color:var(--denim); }
+.early{ display:grid; gap:2mm; }
+.early div{ font-size:9pt; }
+
+/* Running header on page 2 */
+.run{ display:flex; justify-content:space-between; align-items:baseline; padding-bottom:3mm; border-bottom:.8pt solid var(--deep); margin-bottom:6mm; }
+.run span{ font-size:8.4pt; color:var(--soft); }
+.run b{ font-family:"Rokkitt", Rockwell, Georgia, serif; font-weight:400; font-size:14pt; text-transform:uppercase; letter-spacing:.02em; }
+.pg{ position:absolute; right:16mm; bottom:9mm; font-size:7.6pt; color:var(--soft); }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<section class="sheet">
+  <header class="head">
+    <div>
+      <h1>Paul Slater</h1>
+      <p class="role">Visual storyteller</p>
+    </div>
+    <div class="contact">
+      <b>slatesdesign.com</b><br>
+      paulrobertslater1972@gmail.com<br>
+      linkedin.com/in/paul-slater<br>
+      Auckland, New Zealand
+    </div>
+  </header>
+
+  <p class="intro">I’ve spent my career helping audiences understand complex information through editorial design, creative leadership and, more recently, digital storytelling. The tools have changed dramatically, but the aim hasn’t: create work that informs, engages and endures.</p>
+
+  <div class="cols">
+    <aside class="side">
+      <h2>Skills</h2>
+      <h3>Creative</h3>
+      <ul><li>Creative Direction</li><li>Editorial and Print Design</li><li>Information Graphics</li><li>Typography</li><li>Illustration</li><li>Motion Graphics</li></ul>
+      <h3>Digital</h3>
+      <ul><li>Adobe Creative Cloud<span class="note">Illustrator, Photoshop, InDesign, After Effects</span></li><li>Figma</li><li>Blender · SketchUp</li><li>HTML · CSS · JavaScript<span class="note">A working knowledge, with Claude Code to fill the gaps</span></li></ul>
+      <h3>Storytelling</h3>
+      <ul><li>Data Visualisation</li><li>Data Journalism</li><li>Interaction and UX Design</li><li>3D Visualisation</li><li>Prototyping</li></ul>
+
+      <div class="block">
+        <h2>Education</h2>
+        <p><b style="color:var(--deep)">Design and Technical Illustration</b><br>[Institution, year]</p>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-bottom:1.5mm">Selected work</h2>
+        <p>Election graphics, interactives, 3D, print and illustration:<br><a href="https://slatesdesign.com/portfolio.html">slatesdesign.com/portfolio</a></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <h2>Experience</h2>
+
+      <div class="role-item">
+        <h3>Digital Design Specialist</h3>
+        <p class="meta"><b>NZME</b>, Auckland · 2024–2026</p>
+        <p>Designing interactive storytelling, data visualisation, motion graphics and newsroom tools, working closely with journalists, developers and product teams.</p>
+        <ul>
+          <li>Redesigned the NZ Herald’s 2026 election graphics, including a live electorate map and a 3D seating plan of Parliament fed by Electoral Commission results</li>
+          <li>Worked with the Herald’s product team on the election policy grid, and on native app versions of my desktop and mobile graphics</li>
+          <li>Design lead on <i>Whenua: Our Land, Our History</i>, an interactive on how land passed out of Māori ownership, now widely used as a teaching resource</li>
+          <li>Designed the Chart Generator, a newsroom tool that lets journalists create on-brand charts quickly, without specialist design skills</li>
+          <li>Use AI as a design and coding partner to prototype and build faster, including the election graphics and my own portfolio site</li>
+        </ul>
+      </div>
+
+      <div class="role-item">
+        <h3>Creative Director – Editorial</h3>
+        <p class="meta"><b>NZME</b>, Auckland · 2011–2024</p>
+        <p>Led the creative direction of editorial design across NZME’s newspapers and newspaper-inserted magazines, while steering the move towards richer digital storytelling.</p>
+        <ul>
+          <li>Led redesigns of <i>The Herald on Sunday</i> and refreshed <i>The Weekend Herald</i> and five regional newspapers</li>
+          <li>Led and mentored designers through a rapidly changing newsroom, maintaining high standards under daily deadlines</li>
+          <li>Launched and redesigned a range of newspaper-inserted magazines</li>
+          <li>Designed and produced hundreds of immersive long-form stories in Shorthand, including <i>Deep Trouble</i></li>
+          <li>Developed interactive projects spanning sport, elections, entertainment and data journalism</li>
+        </ul>
+      </div>
+
+      <div class="role-item">
+        <h3>Art Director <span style="font-size:.7em;color:var(--soft)">(freelance contract)</span></h3>
+        <p class="meta"><b>Rugby News</b>, Auckland · Feb–Oct 2017</p>
+        <p>Redesigned this glossy 100–140-page magazine over four editions, as sole designer for layout, information graphics and artwork.</p>
+      </div>
+    </main>
+  </div>
+  <span class="pg">1 / 2</span>
+</section>
+
+<!-- ===================== PAGE 2 ===================== -->
+<section class="sheet">
+  <div class="run"><b>Paul Slater</b><span>CV · slatesdesign.com</span></div>
+
+  <div class="cols" style="margin-top:0">
+    <aside class="side">
+      <div class="panel" style="margin-top:0">
+        <h2 style="margin-bottom:1.5mm">Highlights</h2>
+        <ul>
+          <li>Live 2026 election graphics for the NZ Herald</li>
+          <li><i>Whenua</i>, now a national teaching resource</li>
+          <li>FT Two IFC wrap: the world’s largest advertisement on a building</li>
+          <li>Redesigns of <i>The Herald on Sunday</i>, <i>NBR</i> and <i>Rugby News</i></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="role-item">
+        <h3>Design Editor</h3>
+        <p class="meta"><b>Mountain Scene</b>, Queenstown · 2009–2011</p>
+        <p>Led the editorial design of Queenstown’s award-winning community newspaper, and expanded the role to include advertising design and a complete website redesign and maintenance.</p>
+      </div>
+
+      <div class="role-item">
+        <h3>Design Editor</h3>
+        <p class="meta"><b>National Business Review</b>, Auckland · 2007–2009</p>
+        <p>Directed the visual identity of one of New Zealand’s leading business publications, combining editorial design, illustration and infographics.</p>
+        <ul>
+          <li>Refreshed the publication’s editorial design</li>
+          <li>Launched a glossy flagship lifestyle magazine built around the NBR Rich List, plus several newspaper-inserted magazines</li>
+          <li>Expanded the use of infographics and illustration</li>
+        </ul>
+      </div>
+
+      <div class="role-item">
+        <h3>Graphic Artist and Design Editor – Asia</h3>
+        <p class="meta"><b>Financial Times</b>, London and Hong Kong · 1998–2007</p>
+        <p>Joined the FT’s graphics desk in London, then moved to Hong Kong in 2003 as Design Editor, Asia, responsible for all editorial design from the bureau, before returning to London in 2006.</p>
+        <ul>
+          <li>Designed daily pages, ft.com graphics, magazines, special reports and bespoke publications across the Asia-Pacific region</li>
+          <li>Supplied the artwork for the FT’s Two IFC building wrap in Hong Kong, recognised at the time as the world’s largest advertisement on a building</li>
+          <li>Worked to the FT’s exacting standards of accuracy, clarity and restraint, which still shape my approach</li>
+        </ul>
+      </div>
+
+      <div class="role-item">
+        <h3>Earlier career</h3>
+        <div class="early">
+          <div><b>Graphic Artist</b>, Gemini News Service, London · 1995–1998<br><span style="color:var(--soft)">Hand-drawn infographics, illustrations, portraits and political cartoons for newspapers across [regions].</span></div>
+          <div><b>Studio Junior</b>, BMP DDB Needham, London · 1995<br><span style="color:var(--soft)">Artworking and studio support for one of the UK’s major advertising agencies.</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <span class="pg">2 / 2</span>
+</section>
+
+</body>
+</html>

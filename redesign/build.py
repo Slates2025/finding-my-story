@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ROOT = '..'
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 
-CSSV = 'v=31'
+CSSV = 'v=33'
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 
 def head(title, extra_css=''):
@@ -143,6 +143,7 @@ open('portfolio.html', 'w').write(portfolio)
 # ------------------------------------------------------------------ CV
 cv = read('cv.html')
 intro = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', re.search(r'<section class="cv-intro">.*?<p class="standfirst standfirst-bold">(.*?)</p>', cv, re.S).group(1))).strip()
+intro = intro.replace('For more than three decades I\'ve helped', 'I\'ve spent my career helping')
 i = cv.index('<section class="experience">'); j = cv.index('</section>', i)
 roles = cv[i + len('<section class="experience">'):j]
 roles = roles.replace('<h2>', '<h3 class="role-title">').replace('</h2>', '</h3>').replace('href="portfolio.html', 'href="portfolio.html')

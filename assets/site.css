@@ -393,3 +393,8 @@ h3 .t{ color:var(--denim); }
 @media (max-width:760px){
     .page-head .page-lead, .page-head .page-intro{ font-size:1.05rem; }
 }
+
+/* Studio: the main nav doesn't stay pinned on this site, so the section strip
+   pins to the very top of the window */
+.rd-studio{ --nav-h:0px; }
+.rd-studio .pf-strapnav{ top:0; }

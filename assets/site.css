@@ -409,3 +409,17 @@ h3 .t{ color:var(--denim); }
 /* How I work headings: number and title both Rokkitt SemiBold; number in black */
 h3 .num{ font-family:var(--font-head); font-weight:600; font-size:1em; color:#000; }
 h3 .t{ font-weight:600; }
+
+/* Nav: "Paul Slater" home link on desktop; on phones it becomes "Home",
+   the first item in one row of links */
+.nav .home-m{ display:none; }
+@media (max-width:760px){
+    .nav .home{ display:none; }
+    .nav .home-m{ display:list-item; }
+    .nav ul{ gap:12px; font-size:.85rem; flex-wrap:nowrap; }
+    .nav .studio{ margin-left:12px; }
+    .nav .studio::before{ left:-7px; }
+}
+
+/* Current page in the nav: bold as well as blue, so it stands out from the grey */
+.nav a[aria-current]{ font-weight:700; }

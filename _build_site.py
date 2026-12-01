@@ -32,7 +32,7 @@ def finish(page):
     page = page.replace('../assets/', 'assets/').replace('../model.html', 'model.html')
     return page.replace('</body>', ANALYTICS + '</body>', 1)
 
-CSSV = 'v=3'   # bump when assets/site.css changes
+CSSV = 'v=5'   # bump when assets/site.css changes
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 
 def head(key, extra_css=''):
@@ -66,7 +66,8 @@ def head(key, extra_css=''):
 
 def nav(current):
     items = [('Portfolio', 'portfolio.html'), ('About', 'index.html#about'), ('CV', 'cv.html'), ('Contact', 'contact.html')]
-    lis = ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if t == current else '', t) for t, h in items)
+    lis = '<li class="home-m"><a href="index.html">Home</a></li>'   # phones only (see site.css)
+    lis += ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if t == current else '', t) for t, h in items)
     lis += '<li class="studio"><a href="studio.html"%s>Studio</a></li>' % (' aria-current="page"' if current == 'Studio' else '')
     return '''<a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap">

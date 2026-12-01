@@ -51,7 +51,7 @@ def head(key, extra_css=''):
 <meta property="og:url" content="https://slatesdesign.com/%(url)s">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
-<meta property="og:image" content="https://slatesdesign.com/assets/images/%(img)s">
+<meta property="og:image" content="https://slatesdesign.com/assets/images/%(img)s?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="%(alt)s">

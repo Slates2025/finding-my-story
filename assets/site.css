@@ -403,8 +403,7 @@ h3 .t{ color:var(--denim); }
 
 /* Studio: the main nav doesn't stay pinned on this site, so the section strip
    pins to the very top of the window */
-.rd-studio{ --nav-h:0px; }
-.rd-studio .pf-strapnav{ top:0; }
+/* (Studio strip sits under the pinned nav: --nav-h is set by portfolio.js) */
 
 /* How I work headings: number and title both Rokkitt SemiBold; number in black */
 h3 .num{ font-family:var(--font-head); font-weight:600; font-size:1em; color:#000; }
@@ -423,3 +422,19 @@ h3 .t{ font-weight:600; }
 
 /* Current page in the nav: bold as well as blue, so it stands out from the grey */
 .nav a[aria-current]{ font-weight:700; }
+
+/* ---- Nav pinned to the top of every page ----
+   One row: Home · Portfolio · About · CV · Contact | Studio */
+.site-head{
+    position:sticky; top:0; z-index:100;
+    background:var(--white);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+}
+.site-head.is-stuck{ border-bottom-color:var(--slate-light); }
+.site-head .nav{ justify-content:flex-start; }
+.rd-studio .site-head{ background:#18212A; }
+.rd-studio .site-head.is-stuck{ border-bottom-color:rgba(255,255,255,.08); }
+/* Jump links land below the pinned nav */
+html{ scroll-padding-top:72px; }
+.hero{ min-height:calc(100svh - 64px); }

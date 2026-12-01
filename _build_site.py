@@ -24,7 +24,12 @@ SEO = {
  'Contact': ('Paul Slater | Contact', 'Get in touch with Paul Slater, visual storyteller, about a project, a role or a portrait commission.', 'contact.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
  'Studio': ('Portrait Commissions for Pets &amp; People | Paul Slater', 'Hand-drawn and painted pet and people portraits in Auckland, from your favourite photo. Pencil, pastel, colour pencil and oils. Commissions from $350.', 'studio.html', 'share-studio.jpg', 'A pastel portrait of a British bulldog and a pencil portrait of Ray Charles by Paul Slater'),
 }
-ANALYTICS = """<!-- Cloudflare Web Analytics (free, no cookies). Dashboard: dash.cloudflare.com > Web Analytics -->
+ANALYTICS = """<script>
+/* Pinned nav: a fine line appears under it once the page has scrolled */
+(function(){var h=document.querySelector('.site-head');if(!h)return;
+function f(){h.classList.toggle('is-stuck',window.scrollY>4);}f();window.addEventListener('scroll',f,{passive:true});})();
+</script>
+<!-- Cloudflare Web Analytics (free, no cookies). Dashboard: dash.cloudflare.com > Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "823ba0a74bb848538b2c510ffbc7a151"}'></script>
 """
 def finish(page):
@@ -32,7 +37,7 @@ def finish(page):
     page = page.replace('../assets/', 'assets/').replace('../model.html', 'model.html')
     return page.replace('</body>', ANALYTICS + '</body>', 1)
 
-CSSV = 'v=5'   # bump when assets/site.css changes
+CSSV = 'v=6'   # bump when assets/site.css changes
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 
 def head(key, extra_css=''):
@@ -66,13 +71,12 @@ def head(key, extra_css=''):
 
 def nav(current):
     items = [('Portfolio', 'portfolio.html'), ('About', 'index.html#about'), ('CV', 'cv.html'), ('Contact', 'contact.html')]
-    lis = '<li class="home-m"><a href="index.html">Home</a></li>'   # phones only (see site.css)
+    lis = '<li><a href="index.html">Home</a></li>'
     lis += ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if t == current else '', t) for t, h in items)
     lis += '<li class="studio"><a href="studio.html"%s>Studio</a></li>' % (' aria-current="page"' if current == 'Studio' else '')
     return '''<a class="skip-link" href="#main">Skip to content</a>
-<header class="wrap">
-  <nav class="nav" aria-label="Main">
-    <a class="home" href="index.html">Paul Slater</a>
+<header class="site-head top-nav">
+  <nav class="nav wrap" aria-label="Main">
     <ul>%s</ul>
   </nav>
 </header>

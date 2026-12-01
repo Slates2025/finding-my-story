@@ -22,16 +22,15 @@
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/rokkitt-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="wrap">
-  <nav class="nav" aria-label="Main">
-    <a class="home" href="index.html">Paul Slater</a>
+<header class="site-head top-nav">
+  <nav class="nav wrap" aria-label="Main">
     <ul>
-      <li class="home-m"><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="index.html" aria-current="page">Home</a></li>
       <li><a href="portfolio.html">Portfolio</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="cv.html">CV</a></li>
@@ -225,6 +224,11 @@
     <p>Designed and built by Paul Slater, with assistance from Claude Code</p>
   </div>
 </footer>
+<script>
+/* Pinned nav: a fine line appears under it once the page has scrolled */
+(function(){var h=document.querySelector('.site-head');if(!h)return;
+function f(){h.classList.toggle('is-stuck',window.scrollY>4);}f();window.addEventListener('scroll',f,{passive:true});})();
+</script>
 <!-- Cloudflare Web Analytics (free, no cookies). Dashboard: dash.cloudflare.com > Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "823ba0a74bb848538b2c510ffbc7a151"}'></script>
 </body>

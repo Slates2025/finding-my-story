@@ -438,3 +438,9 @@ h3 .t{ font-weight:600; }
 /* Jump links land below the pinned nav */
 html{ scroll-padding-top:72px; }
 .hero{ min-height:calc(100svh - 64px); }
+
+/* Nav links keep the same width whether or not they're bold, so the row
+   doesn't shift between pages (each link reserves room for its bold version) */
+.nav a{ display:inline-flex; flex-direction:column; align-items:flex-start; }
+.nav a::after{ content:attr(data-label); font-weight:700; height:0; overflow:hidden; visibility:hidden; pointer-events:none; user-select:none; }
+@media speech{ .nav a::after{ display:none; } }

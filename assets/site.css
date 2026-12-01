@@ -11,6 +11,13 @@
     font-style:normal;
     font-display:swap;
 }
+@font-face{
+    font-family:"Rokkitt";
+    src:url("fonts/rokkitt-semibold.woff2") format("woff2");
+    font-weight:600;
+    font-style:normal;
+    font-display:swap;
+}
 
 :root{
     /* Palette: slate (a nod to "Slates") */
@@ -398,3 +405,7 @@ h3 .t{ color:var(--denim); }
    pins to the very top of the window */
 .rd-studio{ --nav-h:0px; }
 .rd-studio .pf-strapnav{ top:0; }
+
+/* How I work headings: number and title both Rokkitt SemiBold; number in black */
+h3 .num{ font-family:var(--font-head); font-weight:600; font-size:1em; color:#000; }
+h3 .t{ font-weight:600; }

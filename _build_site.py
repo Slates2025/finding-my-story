@@ -215,16 +215,16 @@ cvpage = head('CV') + '<body>\n' + nav('CV') + '<main id="main" tabindex="-1">\n
       <div class="roles">%s</div>
     </div>
   </section>
-  <section class="band band--white" aria-labelledby="mom-t">
-    <div class="wrap col-wrap moments">
-      <h2 id="mom-t">Moments that shaped me</h2>
-      %s
-    </div>
-  </section>
-  <section class="band band--slate-light" aria-labelledby="sk-t">
+  <section class="band band--white" aria-labelledby="sk-t">
     <div class="wrap">
       <h2 id="sk-t" class="skills-title">Skills</h2>
       <div class="skills">%s</div>
+    </div>
+  </section>
+  <section class="band band--mist" aria-labelledby="mom-t">
+    <div class="wrap col-wrap moments">
+      <h2 id="mom-t">Moments that shaped me</h2>
+      %s
     </div>
   </section>
 ''' % (roles, moments, skills) + '</main>\n' + FOOT + '</body>\n</html>\n'

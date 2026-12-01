@@ -227,7 +227,7 @@ cvpage = head('CV') + '<body>\n' + nav('CV') + '<main id="main" tabindex="-1">\n
       %s
     </div>
   </section>
-''' % (roles, moments, skills) + '</main>\n' + FOOT + '</body>\n</html>\n'
+''' % (roles, skills, moments) + '</main>\n' + FOOT + '</body>\n</html>\n'
 open('cv.html', 'w').write(finish(cvpage))
 
 # ------------------------------------------------------------------ Contact

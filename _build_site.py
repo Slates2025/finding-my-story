@@ -127,7 +127,7 @@ POLICY = "https://www.nzherald.co.nz/nz/politics/election-2026-education-health-
 
 def card(thumb, title, line, tag, href, ext=True, wide=False, note='', video=None, framed=False, full=False):
     media = ('<video src="%s" muted loop autoplay playsinline aria-hidden="true"></video>' % video) if video else \
-            '<img src="../assets/portfolio/thumbs/%s.jpg?v=2" alt="" loading="lazy">' % thumb
+            '<img src="../assets/portfolio/thumbs/%s.jpg?v=3" alt="" loading="lazy">' % thumb
     tgt = ' target="_blank" rel="noopener noreferrer"' if ext else ''
     return ('<a class="card%s%s" href="%s"%s><span class="card-media">%s</span>'
             '<span class="card-tag">%s</span><span class="card-title">%s</span><span class="card-line">%s</span>%s</a>') % (

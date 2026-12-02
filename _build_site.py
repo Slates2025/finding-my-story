@@ -119,9 +119,8 @@ FOOT = '''<footer class="site-foot">
 
 # ------------------------------------------------------------------ Portfolio
 NZH_W = "https://www.nzherald.co.nz/hawkes-bay-today/news/whenua-interactive-the-history-of-how-new-zealand-land-moved-out-of-maori-ownership-use-our-map-to-search-your-area/AK3CEOK5QVGYLE6MO5UGI4H5ZA/"
-# Viva Top 50 (2026). TODO: swap in the public 2026 story URL when it is available;
-# until then this points to the public Viva Top 50 topic page.
-VIVA = "https://www.nzherald.co.nz/viva/topic/viva-top-50-restaurants"
+# Viva Top 50 (2026), a premium (paywalled) NZ Herald story
+VIVA = "https://www.nzherald.co.nz/viva/food-drink/the-viva-top-50-restaurants-in-auckland-2026/premium/VXWJZLCFCJESBCGSJXLL334S6U/"
 WOB = "https://insights.nzherald.co.nz/data/media/67a3e171ebe3-Comp-1_1.mp4"
 RESULTS = "https://www.nzherald.co.nz/nz/nz-election-results-live-explore-electorates-parliament-and-voting-places/ODTVE6BTZJDJ3ODDBMAYGLGWAY/"
 POLICY = "https://www.nzherald.co.nz/nz/politics/election-2026-education-health-housing-tax-every-major-party-policy-so-far/premium/FWB6GDGKLVAIRBHCPDWFQ7ISX4/"
@@ -145,7 +144,7 @@ groups = [
  ('data', 'Data and interactive', 'band--white', 'Interactive stories and tools that help people explore complicated subjects.', [
    card('whenua', 'Whenua: Our Land, Our History', 'Design lead on an interactive history now used as a teaching resource.', 'Design lead · Interactive', NZH_W, wide=True),
    card('minwage', 'Can you live on the minimum wage?', 'A calculator I designed and built. Tell it about your life; it works out what’s left.', 'Data interactive · Concept', '../assets/work/minwage-interactive.html', framed=True),
-   card('viva', 'Viva Top 50 Auckland Restaurants 2026', 'An interactive guide to the city’s best restaurants. As design lead, I designed and built the prototype in Figma.', 'Design lead · Interactive', VIVA, framed=True),
+   card('viva', 'Viva Top 50 Auckland Restaurants 2026', 'An interactive guide to the city’s best restaurants. As design lead, I designed and built the prototype in Figma.', 'Design lead · Interactive', VIVA, framed=True, note='Subscriber story: behind the NZ Herald paywall.'),
    card('deep-trouble', 'Deep Trouble', 'Immersive long-form: how climate change has reached the world’s end.', 'Long-form · Shorthand', '../assets/images/shorthand-showcase.html'),
    card('the-spy', 'The Spy Who Came in From the Cold', 'An illustrated long-form story.', 'Long-form · Shorthand', '../assets/images/shorthand-the-spy.html'),
  ]),

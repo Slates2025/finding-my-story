@@ -119,14 +119,16 @@ FOOT = '''<footer class="site-foot">
 
 # ------------------------------------------------------------------ Portfolio
 NZH_W = "https://www.nzherald.co.nz/hawkes-bay-today/news/whenua-interactive-the-history-of-how-new-zealand-land-moved-out-of-maori-ownership-use-our-map-to-search-your-area/AK3CEOK5QVGYLE6MO5UGI4H5ZA/"
-VIVA = "https://www.nzherald.co.nz/viva/food-drink/the-viva-top-50-auckland-restaurants-2025/premium/CYNLC3WLTJFPLMJL3GXCHBHXQQ/"
+# Viva Top 50 (2026). TODO: swap in the public 2026 story URL when it is available;
+# until then this points to the public Viva Top 50 topic page.
+VIVA = "https://www.nzherald.co.nz/viva/topic/viva-top-50-restaurants"
 WOB = "https://insights.nzherald.co.nz/data/media/67a3e171ebe3-Comp-1_1.mp4"
 RESULTS = "https://www.nzherald.co.nz/nz/nz-election-results-live-explore-electorates-parliament-and-voting-places/ODTVE6BTZJDJ3ODDBMAYGLGWAY/"
 POLICY = "https://www.nzherald.co.nz/nz/politics/election-2026-education-health-housing-tax-every-major-party-policy-so-far/premium/FWB6GDGKLVAIRBHCPDWFQ7ISX4/"
 
 def card(thumb, title, line, tag, href, ext=True, wide=False, note='', video=None, framed=False, full=False):
     media = ('<video src="%s" muted loop autoplay playsinline aria-hidden="true"></video>' % video) if video else \
-            '<img src="../assets/portfolio/thumbs/%s.jpg" alt="" loading="lazy">' % thumb
+            '<img src="../assets/portfolio/thumbs/%s.jpg?v=2" alt="" loading="lazy">' % thumb
     tgt = ' target="_blank" rel="noopener noreferrer"' if ext else ''
     return ('<a class="card%s%s" href="%s"%s><span class="card-media">%s</span>'
             '<span class="card-tag">%s</span><span class="card-title">%s</span><span class="card-line">%s</span>%s</a>') % (
@@ -143,9 +145,9 @@ groups = [
  ('data', 'Data and interactive', 'band--white', 'Interactive stories and tools that help people explore complicated subjects.', [
    card('whenua', 'Whenua: Our Land, Our History', 'Design lead on an interactive history now used as a teaching resource.', 'Design lead · Interactive', NZH_W, wide=True),
    card('minwage', 'Can you live on the minimum wage?', 'A calculator I designed and built. Tell it about your life; it works out what’s left.', 'Data interactive · Concept', '../assets/work/minwage-interactive.html', framed=True),
-   card('viva', 'Viva Top 50 Auckland Restaurants', 'An interactive guide to the city’s best restaurants.', 'Interactive design', VIVA, framed=True),
+   card('viva', 'Viva Top 50 Auckland Restaurants 2026', 'An interactive guide to the city’s best restaurants. As design lead, I designed and built the prototype in Figma.', 'Design lead · Interactive', VIVA, framed=True),
    card('deep-trouble', 'Deep Trouble', 'Immersive long-form: how climate change has reached the world’s end.', 'Long-form · Shorthand', '../assets/images/shorthand-showcase.html'),
-   card('the-spy', 'The Spy', 'An illustrated long-form story.', 'Long-form · Illustration', '../assets/images/shorthand-the-spy.html'),
+   card('the-spy', 'The Spy Who Came in From the Cold', 'An illustrated long-form story.', 'Long-form · Shorthand', '../assets/images/shorthand-the-spy.html'),
  ]),
  ('motion', 'Motion and 3D', 'band--slate-light', 'Explainers, animation and explorable 3D cities.', [
    card('wellington', 'Wellington in 3D', 'A city built from open government data. Drag to explore.', '3D · Open data', '../model.html?city=wellington', ext=True, wide=True),

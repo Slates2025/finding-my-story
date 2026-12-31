@@ -240,6 +240,16 @@
   "alt": "Pencil drawing of the artist’s children"
  },
  {
+  "name": "studio-42",
+  "kind": "Pencil drawing",
+  "group": "people",
+  "feature": false,
+  "ar": 0.707,
+  "title": "Commission",
+  "medium": "Pencil",
+  "alt": "Pencil portrait of a smiling woman with a baby on her lap and a young girl beside her"
+ },
+ {
   "name": "studio-22",
   "kind": "Pet portrait",
   "group": "pets",

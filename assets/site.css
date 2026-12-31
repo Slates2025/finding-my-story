@@ -456,7 +456,7 @@ html{ scroll-padding-top:72px; }
 .ba-handle{ position:absolute; top:0; bottom:0; left:var(--pos); width:3px; margin-left:-1.5px; background:#fff; box-shadow:0 0 0 1px rgba(31,42,51,.25); pointer-events:none; }
 .ba-handle::after{ content:"\2039\00a0\203A"; position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; background:var(--denim); color:#fff; font:700 20px/44px var(--font-body); text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.25); }
 .ba-range{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; -webkit-appearance:none; appearance:none; }
-.ba-range:focus-visible + .ba-handle, .ba:focus-within .ba-handle::after{ outline:2px solid #fff; outline-offset:2px; }
+.ba:focus-within .ba-handle::after{ box-shadow:0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.25); }
 /* soft fade at the foot: the pages carry on below */
 .ba::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:72px; background:linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.95)); pointer-events:none; }
 .latest-text > .btn{ margin-top:1rem; }

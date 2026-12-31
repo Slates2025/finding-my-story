@@ -19,9 +19,9 @@ def read(p): return open(p, encoding='utf-8').read()
 subprocess.run([sys.executable, '_build_portfolio.py'], check=True, stdout=subprocess.DEVNULL)
 
 SEO = {
- 'Portfolio': ('Paul Slater | Portfolio', 'Election graphics, data interactives, interactive graphics, motion explainers and 3D, plus print design and editorial illustration, by Paul Slater.', 'portfolio.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
- 'CV': ('Paul Slater | CV', 'Editorial design, creative leadership and digital storytelling, from the Financial Times in London and Hong Kong to NZME in Auckland.', 'cv.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
- 'Contact': ('Paul Slater | Contact', 'Get in touch with Paul Slater, visual storyteller, about a project, a role or a portrait commission.', 'contact.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
+ 'Portfolio': ('Interactive Graphics &amp; Data Visualisation Portfolio | Paul Slater', 'Election graphics, data interactives, interactive graphics, motion explainers and 3D, plus print design and editorial illustration, by Paul Slater.', 'portfolio.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
+ 'CV': ('CV | Paul Slater, Editorial &amp; Data Visualisation Designer', 'Editorial design, creative leadership and digital storytelling, from the Financial Times in London and Hong Kong to NZME in Auckland.', 'cv.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
+ 'Contact': ('Contact Paul Slater | Designer &amp; Illustrator, NZ', 'Get in touch with Paul Slater, visual storyteller, about a project, a role or a portrait commission.', 'contact.html', 'share-site.jpg', 'Paul Slater, visual storyteller'),
  'Studio': ('Portrait Commissions for Pets &amp; People | Paul Slater', 'Hand-drawn and painted pet and people portraits in Auckland, from your favourite photo. Pencil, pastel, colour pencil and oils. Commissions from $350.', 'studio.html', 'share-studio.jpg', 'A pastel portrait of a British bulldog and a pencil portrait of Ray Charles by Paul Slater'),
 }
 ANALYTICS = """<script>

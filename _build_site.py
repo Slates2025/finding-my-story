@@ -111,7 +111,7 @@ FOOT = '''<footer class="site-foot">
     </nav>
   </div>
   <div class="wrap foot-base">
-    <p>© 2026 Paul Slater</p>
+    <p>© 2026 Paul Slater | Slates Design</p>
     <p>Designed and built by Paul Slater, with assistance from Claude Code</p>
   </div>
 </footer>

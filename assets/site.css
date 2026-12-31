@@ -444,3 +444,19 @@ html{ scroll-padding-top:72px; }
 .nav a{ display:inline-flex; flex-direction:column; align-items:flex-start; }
 .nav a::after{ content:attr(data-label); font-weight:700; height:0; overflow:hidden; visibility:hidden; pointer-events:none; user-select:none; }
 @media speech{ .nav a::after{ display:none; } }
+
+
+/* ---------- Latest project (homepage) ---------- */
+.ba{ position:relative; margin:24px 0 32px; overflow:hidden; border:1px solid var(--slate); background:#fff; touch-action:pan-y; user-select:none; }
+.ba img{ display:block; width:100%; height:auto; }
+.ba-before{ position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-before img{ width:100%; height:100%; object-fit:cover; }
+.ba-handle{ position:absolute; top:0; bottom:0; left:var(--pos); width:3px; margin-left:-1.5px; background:#fff; box-shadow:0 0 0 1px rgba(31,42,51,.25); pointer-events:none; }
+.ba-handle::after{ content:"\2039\00a0\203A"; position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; background:var(--denim); color:#fff; font:700 20px/44px var(--font-body); text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.ba-tag{ position:absolute; top:12px; padding:4px 10px; background:rgba(31,42,51,.8); color:#fff; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; pointer-events:none; }
+.ba-tag--before{ left:12px; }
+.ba-tag--after{ right:12px; }
+.ba-range{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; -webkit-appearance:none; appearance:none; }
+.ba-range:focus-visible + .ba-handle, .ba:focus-within .ba-handle::after{ outline:2px solid #fff; outline-offset:2px; }
+.latest-text > .btn{ margin-top:1rem; }
+@media (max-width:760px){ .ba{ margin:16px 0 24px; } .ba-handle::after{ width:36px; height:36px; margin:-18px 0 0 -18px; line-height:36px; font-size:16px; } }

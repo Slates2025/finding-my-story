@@ -22,7 +22,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/rokkitt-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -65,6 +65,28 @@
           <p>That curiosity has taken me from London to Hong Kong, Italy and New Zealand, and from drawing infographics by hand to building live election graphics, 3D cities and interactive tools. Along the way I’ve designed for the <em>Financial Times</em>, led editorial design at NZME, and worked alongside journalists, developers and product teams to turn complicated stories into something people can see, explore and understand.</p>
           <p>Away from the screen, I’m a dad of three, usually accompanied by Cooper, our pug, who has a rather inflated opinion of his own importance.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest project (swap the placeholder images and link before launch) -->
+  <section class="band band--slate-light" id="latest" aria-labelledby="latest-title">
+    <div class="wrap">
+      <h2 id="latest-title">Latest project</h2>
+      <p class="lead col">VisitorRego: a new look for a trusted name</p>
+      <div class="ba" style="--pos:50%">
+        <img class="ba-after" src="assets/images/visitorrego-after.svg" alt="The new VisitorRego homepage" width="1600" height="1000" loading="lazy">
+        <div class="ba-before"><img src="assets/images/visitorrego-before.svg" alt="The previous VisitorRego homepage" width="1600" height="1000" loading="lazy"></div>
+        <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+        <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
+        <span class="ba-handle" aria-hidden="true"></span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the old and new VisitorRego homepage: slide left to see more of the new site, right to see more of the old">
+      </div>
+      <div class="col latest-text">
+        <p>Since 2004, VisitorRego has focused on building the best possible product, and has earned the trust of a client list any company would be proud of. Now it was time to give its own brand the same attention.</p>
+        <p>I began with a full review of the website, branding and marketing. From there I designed the new site in Figma, then connected it to Claude to build it, taking the project from first assessment to finished site.</p>
+        <p>Phase one is now live. Next up: the marketing campaign.</p>
+        <a class="btn" href="#" target="_blank" rel="noopener noreferrer">Visit the new site</a>
       </div>
     </div>
   </section>
@@ -249,5 +271,13 @@ function f(){h.classList.toggle('is-stuck',window.scrollY>4);}f();window.addEven
 </script>
 <!-- Cloudflare Web Analytics (free, no cookies). Dashboard: dash.cloudflare.com > Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "823ba0a74bb848538b2c510ffbc7a151"}'></script>
+<script>
+/* Before/after slider: the range input drives the split, so it works with mouse, touch and keyboard */
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('.ba-range');
+  function set() { ba.style.setProperty('--pos', r.value + '%'); }
+  r.addEventListener('input', set); set();
+});
+</script>
 </body>
 </html>

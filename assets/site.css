@@ -113,7 +113,7 @@ p{ margin:0 0 1em; }
 .band--white{ background:var(--white); }
 .band--mist{ background:var(--mist); }
 .band--slate-light{ background:var(--slate-light); }
-.band--peach{ background:#FBF0E4; }   /* special sections, e.g. Latest project */
+.band--peach{ background:#FDF7F0; }   /* special sections, e.g. Latest project */
 .band--slate{ background:var(--slate); }
 .band--deep{ background:var(--deep); color:#fff; }
 .band--deep p{ color:#D5DDE5; }

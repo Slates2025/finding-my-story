@@ -136,9 +136,9 @@ def card(thumb, title, line, tag, href, ext=True, wide=False, note='', video=Non
 
 groups = [
  ('election', 'Election 2026', 'band--mist', 'Live results graphics, a policy grid, an explainer and a prototype for the NZ Herald’s 2026 election coverage.', [
-   card('elect-results', 'Election results live', 'A live electorate map and a 3D seating plan of Parliament, fed by Electoral Commission results.', 'Design and build · 3D', RESULTS, wide=True, framed=True),
+   card('elect-results', 'Election results live', 'A live electorate map and a 3D seating plan of Parliament, fed by Electoral Commission results.', 'Design and build · 3D', RESULTS, framed=True),
    card('policy-match', 'Policy Match', 'A quiz matching readers with parties. Designed and built, not published.', 'Prototype · Design and build', '../assets/work/policy-match.html', framed=True),
-   card('mmp', 'What is MMP?', 'An animated explainer of New Zealand’s voting system.', 'Motion graphics', '../assets/images/mmp-explainer.mp4', full=True),
+   card('mmp', 'What is MMP?', 'An animated explainer of New Zealand’s voting system.', 'Motion graphics', '../assets/images/mmp-explainer.mp4'),
    card('policy-grid', 'Every major party policy', 'A policy grid built with the Herald’s product team.', 'Data · Product', POLICY, note='Subscriber story: behind the NZ Herald paywall.', framed=True),
  ]),
  ('data', 'Data and interactive', 'band--white', 'Interactive stories and tools that help people explore complicated subjects.', [
@@ -162,10 +162,10 @@ for gid, gtitle, band, glead, cards in groups:
     <div class="wrap">
       <h2 id="%s-t" class="group-title">%s</h2>
       <p class="group-lead">%s</p>
-      <div class="cards">%s</div>
+      <div class="cards%s">%s</div>
     </div>
   </section>
-''' % (band, gid, gid, gid, gtitle, glead, ''.join(cards))
+''' % (band, gid, gid, gid, gtitle, glead, ' cards--two' if len(cards) == 4 else '', ''.join(cards))   # four cards sit as two rows of two
 pf_sections += '''  <section class="band band--white" id="print" aria-labelledby="print-t">
     <div class="wrap">
       <h2 id="print-t" class="group-title">Editorial and print</h2>

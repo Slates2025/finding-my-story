@@ -67,7 +67,7 @@ function createCityScene(opts) {
     if (opts.studio) {
         directionalLight.color.set(0xfff1e0);
         directionalLight.intensity = 3.9;
-        directionalLight.position.set(33, 27, 10);
+        directionalLight.position.set(30, 30, -24);
         directionalLight.target.position.set(-14.5, 0, 1);
         scene.add(directionalLight.target);
         directionalLight.castShadow = true;
@@ -186,14 +186,14 @@ function createCityScene(opts) {
     }
 
     if (opts.camera) applyFraming(opts.camera);
-    if (opts.studio) controls.maxPolarAngle = Math.PI * 0.49;   // stay above the base
+    if (opts.studio) controls.maxPolarAngle = Math.PI * 0.42;   // stay above the base
 
     // On screens narrower than the composition was made for (phones), step back
     // so the whole model still fits.
     let fitted = 1;
     function fitWidth() {
         if (!opts.fitAspect) return;
-        const k = Math.max(1, opts.fitAspect / camera.aspect);
+        const k = Math.max(1, Math.pow(opts.fitAspect / camera.aspect, 0.8));
         controls.maxDistance = opts.camera.maxDistance * k;
         camera.position.sub(controls.target).multiplyScalar(k / fitted).add(controls.target);
         fitted = k;
@@ -254,7 +254,8 @@ function createCityScene(opts) {
             if (!started && entries.some(function (e) { return e.intersectionRatio >= 0.4; })) {
                 started = true;
                 autoActive = true;
-                controls.autoRotate = true;
+                // "Studio" cities hold their opening view for a moment first.
+                setTimeout(function () { if (autoActive) controls.autoRotate = true; }, opts.studio ? 5000 : 0);
                 setTimeout(function () { if (hint) hint.classList.add('hide'); }, 8000);
             }
         }, { threshold: [0, 0.4] });
@@ -440,13 +441,12 @@ const auckland = createCityScene({
     hintId: 'scene-hint',
     model: 'assets/images/auckland.glb',
     studio: true,
-    fov: 35,
-    fitAspect: 1.77,
-    // Above the corner of the wharves, so the red buildings (development
-    // projects that were in trouble at the time) can be seen from the start.
+    fitAspect: 1.65,
+    // Straight on from the harbour, with the "Auckland Harbour" lettering along
+    // the bottom. Same angle as the portfolio card (thumbs/auckland.jpg).
     camera: {
-        position: [33, 35, -60],
-        target: [-14, -1, -4],
+        position: [-15, 36.2, -63],
+        target: [-15, -10, 0.2],
         minDistance: 30,
         maxDistance: 110,
         near: 1,

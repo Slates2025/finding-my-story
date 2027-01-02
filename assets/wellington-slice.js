@@ -97,18 +97,34 @@ export function createWellington(container, opts = {}) {
   controls.autoRotateSpeed = .35;
   if (coarse && embedded) { controls.touches = { ONE: null, TWO: THREE.TOUCH.DOLLY_ROTATE }; renderer.domElement.style.touchAction = 'pan-y'; }
 
-  const HOME = { dir: new THREE.Vector3(7170, 4950, -3820).normalize(), target: new THREE.Vector3(2130, -260, -1880), dist: 8500 };
-  let touched = false;
+  const HOME = { dir: new THREE.Vector3(7170, 4950, -3820).normalize(), target: new THREE.Vector3(2000, -500, -2000), dist: 7600, fov: 30 };
+  // Opening shot: starts beside Te Papa (same camera as the still, thumbs/wellington.jpg), then pulls back to HOME.
+  const OPEN = { pos: new THREE.Vector3(2672, 98, -472), target: new THREE.Vector3(2292, 38, -880), fov: 38.5, hold: 2.5, move: 14 };
+  const from = new THREE.Spherical().setFromVector3(OPEN.pos.clone().sub(OPEN.target)), to = new THREE.Spherical().setFromVector3(HOME.dir), at = new THREE.Spherical();
+  let intro = still || opts.intro === false ? -1 : 0;   // seconds into the opening shot; -1 when it is over
+  const homeDist = () => HOME.dist * Math.max(1, 1.6 / camera.aspect);
+  function opening(t) {
+    const x = Math.min(1, Math.max(0, (t - OPEN.hold) / OPEN.move)), e = (1 - Math.cos(Math.PI * x)) / 2, end = homeDist();
+    at.radius = from.radius * Math.pow(end / from.radius, e);
+    const out = (at.radius - from.radius) / (end - from.radius);
+    at.theta = from.theta + (to.theta - from.theta) * e; at.phi = from.phi + (to.phi - from.phi) * Math.sin(e * Math.PI / 2);   // rise early, to clear the rooftops
+    controls.target.lerpVectors(OPEN.target, HOME.target, out);
+    camera.position.setFromSpherical(at).add(controls.target); camera.lookAt(controls.target);
+    const wide = Math.min(60, 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(OPEN.fov / 2)) * Math.max(1, 1.4 / camera.aspect))));
+    camera.fov = wide + (HOME.fov - wide) * e; controls.maxDistance = Math.max(12500, end * 1.2);
+    return x >= 1;
+  }
+  let touched = false, loaded = false;
   function home() {
-    const a = camera.aspect, d = HOME.dist * Math.max(1, 1.28 / a);
+    const d = homeDist(); intro = -1; camera.fov = HOME.fov; camera.updateProjectionMatrix();
     controls.maxDistance = Math.max(12500, d * 1.2);
     controls.target.copy(HOME.target); camera.position.copy(HOME.target).addScaledVector(HOME.dir, d); controls.update();
   }
   function resize() {
-    const { w, h } = size(); renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); if (!touched) home();
+    const { w, h } = size(); renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); if (touched) return; if (intro >= 0) opening(intro); else home();
   }
   new ResizeObserver(resize).observe(container); resize();
-  const stop = () => { touched = true; controls.autoRotate = false; opts.onTouch?.(); };
+  const stop = () => { touched = true; intro = -1; controls.autoRotate = false; opts.onTouch?.(); };
   controls.addEventListener('start', stop); renderer.domElement.addEventListener('wheel', stop, { passive: true });
 
   const ripple = waterNormals(); const clock = new THREE.Clock(); let water = null;
@@ -169,14 +185,19 @@ export function createWellington(container, opts = {}) {
 
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const ready = (opts.data ? loader.parseAsync(opts.data, '') : loader.loadAsync(opts.model, e => e.total && opts.onProgress?.(e.loaded / e.total)))
-    .then(g => { dress(g); if (!still && !touched) controls.autoRotate = true; opts.onReady?.(); })
+    .then(g => { dress(g); loaded = true; if (!still && !touched && intro < 0) controls.autoRotate = true; opts.onReady?.(); })
     .catch(e => { console.error(e); opts.onError?.(e); });
 
-  let seen = true; new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(container);
-  const lo = new THREE.Vector3(150, -150, -3850), hi = new THREE.Vector3(3850, 250, -150), was = new THREE.Vector3();
+  let seen = true, watched = false;   // the opening shot waits until the model is properly on screen
+  new IntersectionObserver(es => { const s = es[es.length - 1]; seen = s.isIntersecting; watched = s.intersectionRatio >= .45; }, { threshold: [0, .45] }).observe(container);
+  const lo = new THREE.Vector3(150, -500, -3850), hi = new THREE.Vector3(3850, 250, -150), was = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
     if (!seen) return;
-    controls.update(Math.min(clock.getDelta(), .1));
+    const dt = Math.min(clock.getDelta(), .1);
+    if (intro >= 0) {
+      if (loaded && watched) intro += dt;
+      if (opening(intro)) { intro = -1; controls.update(); controls.autoRotate = true; }
+    } else controls.update(dt);
     was.copy(controls.target); controls.target.clamp(lo, hi); camera.position.add(controls.target).sub(was);   // keep the model in view
     const d = camera.position.distanceTo(mid); camera.near = Math.max(5, Math.min(camera.position.y * .25, d - 3200)); camera.far = d + 4500; camera.updateProjectionMatrix();
     ripple.offset.set(clock.elapsedTime * .006, clock.elapsedTime * .004);

@@ -21,6 +21,9 @@
   .is-wellington .model-stage .story-scene { background:none; }
   .is-wellington canvas { display:block; opacity:0; transition:opacity .9s; }
   .is-wellington .is-ready canvas { opacity:1; }
+  /* Te Papa still while the model loads; the opening shot starts from the same spot */
+  .is-wellington .model-stage::before { content:""; position:absolute; inset:0; background:url("assets/portfolio/thumbs/wellington.jpg") center / cover no-repeat; transition:opacity .6s .8s; }
+  .is-wellington .model-stage:has(.is-ready)::before { opacity:0; }
   .reset-view { display:none; position:absolute; left:16px; top:16px; z-index:2; padding:8px 14px; border:1px solid rgba(255,255,255,.3); border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font:.85rem Helvetica,Arial,sans-serif; cursor:pointer; }
   .reset-view:hover { background:#2a2e34; }
   .reset-view:focus-visible { outline:2px solid #fff; outline-offset:2px; }
@@ -70,7 +73,7 @@
     const fail = () => { label.textContent = "Sorry, the 3D model couldn\u2019t load"; hint.classList.remove("hide"); };
     label.textContent = "Loading Wellington\u2026";
     try {
-      const { createWellington } = await import("./assets/wellington-slice.js?v=20270102");
+      const { createWellington } = await import("./assets/wellington-slice.js?v=20270102c");
       const view = createWellington(stage, {
         model: "assets/images/wellington-slice.glb?v=20270102b",
         onReady() {

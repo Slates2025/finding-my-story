@@ -137,8 +137,8 @@ def card(thumb, title, line, tag, href, ext=True, wide=False, note='', video=Non
 groups = [
  ('election', 'Election 2026', 'band--mist', 'Live results graphics, a policy grid, an explainer and a prototype for the NZ Herald’s 2026 election coverage.', [
    card('elect-results', 'Election results live', 'A live electorate map and a 3D seating plan of Parliament, fed by Electoral Commission results.', 'Design and build · 3D', RESULTS, framed=True),
-   card('policy-match', 'Policy Match', 'A quiz matching readers with parties. Designed and built, not published.', 'Prototype · Design and build', '../assets/work/policy-match.html', framed=True),
    card('mmp', 'What is MMP?', 'An animated explainer of New Zealand’s voting system.', 'Motion graphics', '../assets/images/mmp-explainer.mp4'),
+   card('policy-match', 'Policy Match', 'A quiz matching readers with parties. Designed and built, not published.', 'Prototype · Design and build', '../assets/work/policy-match.html', framed=True),
    card('policy-grid', 'Every major party policy', 'A policy grid built with the Herald’s product team.', 'Data · Product', POLICY, note='Subscriber story: behind the NZ Herald paywall.', framed=True),
  ]),
  ('data', 'Data and interactive', 'band--white', 'Interactive stories and tools that help people explore complicated subjects.', [

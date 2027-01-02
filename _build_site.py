@@ -152,7 +152,7 @@ groups = [
    card('wellington', 'Wellington in 3D', 'A city built from open government data. Drag to explore.', '3D · Open data', '../model.html?city=wellington', ext=True, wide=True),
    card('fentanyl', 'Fentanyl in New Zealand', 'A motion graphic on a crisis waiting to happen.', 'Motion graphics', '../assets/images/turning-ideas.mp4'),
    card('drone', 'Iran’s Shahed-136 drone', 'An interactive 3D breakdown of how the drone works.', 'Interactive · 3D', '../assets/images/drone-embed.html'),
-   card('auckland', 'Auckland in 3D', 'A hand-built model of the CBD and waterfront.', '3D · Blender', '../model.html?city=auckland'),
+   card('auckland', 'Auckland in 3D', 'A hand-built model of the CBD and waterfront. Red marks development projects that were in trouble at the time.', '3D · Blender', '../model.html?city=auckland'),
    card(None, 'How the wobble seam works', 'An animated explainer for cricket fans.', 'Motion graphics · Sport', WOB, video=WOB),
  ]),
 ]

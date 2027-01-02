@@ -17,12 +17,18 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 // Shared animated ripple for any material named WATER. Blender's procedural
 // water can't export to glTF, so recreate it with a tiling normal map.
-const waterNormals = new THREE.TextureLoader().load(
-    'https://unpkg.com/three@0.179.1/examples/textures/waternormals.jpg'
-);
-waterNormals.wrapS = waterNormals.wrapT = THREE.RepeatWrapping;
-waterNormals.repeat.set(6, 6);
-waterNormals.colorSpace = THREE.NoColorSpace;
+// Only fetched by a city that uses it ("studio" cities have calm, matt water).
+let waterNormals = null;
+function getWaterNormals() {
+    if (waterNormals) return waterNormals;
+    waterNormals = new THREE.TextureLoader().load(
+        'https://unpkg.com/three@0.179.1/examples/textures/waternormals.jpg'
+    );
+    waterNormals.wrapS = waterNormals.wrapT = THREE.RepeatWrapping;
+    waterNormals.repeat.set(6, 6);
+    waterNormals.colorSpace = THREE.NoColorSpace;
+    return waterNormals;
+}
 
 // On touch devices, don't let the model capture one-finger gestures — that
 // traps page scrolling (OrbitControls sets touch-action:none and swallows the
@@ -55,6 +61,22 @@ function createCityScene(opts) {
     const directionalLight = new THREE.DirectionalLight(0xffffff, 1.1);
     directionalLight.position.set(30, 40, 20);
     scene.add(directionalLight);
+
+    // "Studio" look: one warm, low lamp that casts soft shadows, like an
+    // architect's model on a table.
+    if (opts.studio) {
+        directionalLight.color.set(0xfff1e0);
+        directionalLight.intensity = 3.9;
+        directionalLight.position.set(33, 27, 10);
+        directionalLight.target.position.set(-14.5, 0, 1);
+        scene.add(directionalLight.target);
+        directionalLight.castShadow = true;
+        Object.assign(directionalLight.shadow.camera, { left: -50, right: 50, top: 45, bottom: -45, near: 5, far: 160 });
+        directionalLight.shadow.mapSize.setScalar(isTouch ? 2048 : 4096);
+        directionalLight.shadow.bias = -0.0004;
+        directionalLight.shadow.normalBias = 0.03;
+        directionalLight.shadow.radius = 3;
+    }
 
     // -------------------------------------------------------------------------
     // Camera
@@ -94,6 +116,13 @@ function createCityScene(opts) {
     renderer.toneMappingExposure = 0.5;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
+    // Nothing in the model moves, so the shadows are drawn once, after loading.
+    if (opts.studio) {
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.autoUpdate = false;
+    }
+
     container.appendChild(renderer.domElement);
 
     // -------------------------------------------------------------------------
@@ -105,7 +134,7 @@ function createCityScene(opts) {
     // soft mid-grey while water keeps a little reflection.
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.25;
+    scene.environmentIntensity = opts.studio ? 0.2 : 0.25;
 
     // -------------------------------------------------------------------------
     // Controls
@@ -124,7 +153,7 @@ function createCityScene(opts) {
 
     // Gentle idle auto-orbit — enabled only once the scene scrolls into view.
     controls.autoRotate = false;
-    controls.autoRotateSpeed = 0.6;
+    controls.autoRotateSpeed = opts.studio ? 0.4 : 0.6;
 
     if (isTouch) {
         controls.enabled = false;
@@ -157,6 +186,19 @@ function createCityScene(opts) {
     }
 
     if (opts.camera) applyFraming(opts.camera);
+    if (opts.studio) controls.maxPolarAngle = Math.PI * 0.49;   // stay above the base
+
+    // On screens narrower than the composition was made for (phones), step back
+    // so the whole model still fits.
+    let fitted = 1;
+    function fitWidth() {
+        if (!opts.fitAspect) return;
+        const k = Math.max(1, opts.fitAspect / camera.aspect);
+        controls.maxDistance = opts.camera.maxDistance * k;
+        camera.position.sub(controls.target).multiplyScalar(k / fitted).add(controls.target);
+        fitted = k;
+    }
+    fitWidth();
 
     // Auto-framing: same viewing angle as Auckland (above and to one side),
     // at a distance that fits the whole model.
@@ -230,6 +272,46 @@ function createCityScene(opts) {
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
 
+    // Shadows, calm water and a plain base. The buildings are left as modelled.
+    function dressStudio(model) {
+        model.updateMatrixWorld(true);
+        const city = new THREE.Box3();
+        model.traverse(function (obj) {
+            if (!obj.isMesh) return;
+            const box = new THREE.Box3().setFromObject(obj);
+            // The file also holds a few spare pieces parked far from the city.
+            if (box.min.x > 100 || box.min.y > 100 || box.min.z > 100) { obj.visible = false; return; }
+            city.union(box);
+            const isWater = obj.material.name === 'WATER';
+            obj.castShadow = !isWater;
+            obj.receiveShadow = true;
+            if (isWater) {
+                const m = obj.material;
+                m.transmission = 0;
+                m.metalness = 0;
+                m.color.set(0x2b566c);
+                m.roughness = 0.75;
+                m.specularIntensity = 0.3;
+                // Sit just behind anything at the same height, so the
+                // "Auckland Harbour" lettering on the water stays readable.
+                m.polygonOffset = true;
+                m.polygonOffsetFactor = 1;
+                m.polygonOffsetUnits = 8;
+                m.needsUpdate = true;
+            }
+        });
+        const lip = 1.2, depth = 2.8, size = city.getSize(new THREE.Vector3()), mid = city.getCenter(new THREE.Vector3());
+        const base = new THREE.Mesh(
+            new THREE.BoxGeometry(size.x + lip * 2, depth, size.z + lip * 2),
+            new THREE.MeshStandardMaterial({ color: 0xb5aea4, emissive: 0x1c1a18, roughness: 0.9,
+                polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 32 })   // always drawn behind the water
+        );
+        base.position.set(mid.x, city.min.y - 0.06 - depth / 2, mid.z);
+        base.receiveShadow = true;
+        scene.add(base);
+        renderer.shadowMap.needsUpdate = true;
+    }
+
     // Download the model only when the scene is about to be seen (its
     // chapter has been opened and it's near the screen), not on page load.
     let modelRequested = false;
@@ -249,12 +331,12 @@ function createCityScene(opts) {
             // material renders near-black against the dark backdrop).
             gltf.scene.traverse(function (obj) {
                 // Auckland's water is called WATER; Wellington's is Herald_Water.
-                if (obj.isMesh && obj.material && /(^|_)water$/i.test(obj.material.name)) {
+                if (!opts.studio && obj.isMesh && obj.material && /(^|_)water$/i.test(obj.material.name)) {
                     const m = obj.material;
                     m.transmission = 0;
                     m.metalness = 0;
                     m.roughness = 0.35;
-                    m.normalMap = waterNormals;
+                    m.normalMap = getWaterNormals();
                     m.normalScale = new THREE.Vector2(0.3, 0.3);
                     // Draw the water just in front of anything at the same
                     // height (e.g. harbour-floor terrain) so it never speckles.
@@ -264,6 +346,8 @@ function createCityScene(opts) {
                     m.needsUpdate = true;
                 }
             });
+
+            if (opts.studio) dressStudio(gltf.scene);
 
             if (!opts.camera) autoFrame(gltf.scene);
 
@@ -299,6 +383,7 @@ function createCityScene(opts) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        fitWidth();
     }
 
     window.addEventListener('resize', resizeToContainer);
@@ -313,6 +398,8 @@ function createCityScene(opts) {
     // Animation loop
     // -------------------------------------------------------------------------
 
+    const clock = new THREE.Clock();
+
     function animate() {
 
         requestAnimationFrame(animate);
@@ -324,7 +411,8 @@ function createCityScene(opts) {
             camera.updateProjectionMatrix();
         }
 
-        controls.update();
+        // Real time, so it turns at the same speed on every screen.
+        controls.update(opts.studio ? Math.min(clock.getDelta(), 0.1) : undefined);
         renderer.render(scene, camera);
 
     }
@@ -337,6 +425,7 @@ function createCityScene(opts) {
 // Drift the shared water ripple (runs once for every city on the page).
 (function drift() {
     requestAnimationFrame(drift);
+    if (!waterNormals) return;
     const t = performance.now() * 0.00002;
     waterNormals.offset.set(t, t * 0.5);
 })();
@@ -350,11 +439,18 @@ const auckland = createCityScene({
     containerId: 'auckland-scene',
     hintId: 'scene-hint',
     model: 'assets/images/auckland.glb',
+    studio: true,
+    fov: 35,
+    fitAspect: 1.77,
+    // Above the corner of the wharves, so the red buildings (development
+    // projects that were in trouble at the time) can be seen from the start.
     camera: {
-        position: [-15, 45, -55],
-        target: [-15, -10, 0],
-        minDistance: 35,
-        maxDistance: 90
+        position: [33, 35, -60],
+        target: [-14, -1, -4],
+        minDistance: 30,
+        maxDistance: 110,
+        near: 1,
+        far: 1000
     }
 });
 
